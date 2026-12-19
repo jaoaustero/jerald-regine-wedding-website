@@ -1,0 +1,66 @@
+# Jerald & Regine wedding website
+
+A single-page wedding invitation: it opens like a letter, then reads top to bottom through the photos, the map, the schedule, the entourage, what to wear, the gift guide and the RSVP form.
+
+Built with React, TypeScript, Vite and Tailwind CSS. There is no database; everything the page says comes from JSON files.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # local preview
+npm run build    # production build in dist/
+npm run preview  # serve the production build
+```
+
+Needs Node 20 or newer.
+
+## Change the details
+
+Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder waiting for the real detail.
+
+| File | What it holds |
+| --- | --- |
+| `site.json` | Names, monogram, hero wording, date, venue, the letter, menu labels, footer |
+| `photos.json` | Prenup photos and captions |
+| `location.json` | Church and reception: names, addresses, times, Google Maps links, travel time |
+| `schedule.json` | Time and title of each part of the day |
+| `entourage.json` | The couple's full names and every entourage group |
+| `attire.json` | Colour palette, outfit photos and dress notes |
+| `gifts.json` | Gift guide wording and optional bank or e-wallet details |
+| `rsvp.json` | Reply deadline, seat limit and where replies are sent |
+
+### Photos
+
+Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then set the matching `"src"` in the JSON, for example `"src": "/photos/01.jpg"`. An empty `"src"` shows a tinted placeholder. The opening envelope waits until every listed picture has loaded.
+
+### Entourage
+
+Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draws a hand-drawn line under the row, and each group has a `role` and a list of `names`. Add or remove names and groups freely.
+
+### RSVP replies
+
+The form does not send anywhere until `rsvp.json` says where:
+
+- `endpoint`: a form service URL that accepts a JSON `POST` (Formspree, Getform and similar). Each reply is sent as `name`, `email`, `guestOf`, `attending`, `seats` and `note`. Anything in `extraFields` is added to every reply, for services that need a key.
+- `fallbackEmail`: used when `endpoint` is empty. The guest's email app opens with the reply written out, addressed here.
+
+With both empty, the form tells the guest it is not connected yet.
+
+## Code layout
+
+```
+src/
+  content/      JSON config files
+  components/
+    atoms/      smallest pieces: tape, flowers, lines, buttons, drawings
+    molecules/  small combinations: paper sheet, photo card, form fields, map pins
+    organisms/  whole sections of the page
+    templates/  the page frame
+  pages/        the home page
+  context/      state shared across the page
+  hooks/        behaviour: opening sequence, dragging, the RSVP form
+  lib/          helpers with no UI
+```
+
+Conventions: semantic HTML, one short component per file, and a JSDoc comment on every function.
