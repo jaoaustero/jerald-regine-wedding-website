@@ -1,0 +1,17 @@
+{
+  "kicker": "before the big day",
+  "title": "Our prenup photos",
+  "hint": "Drag the photos around, tap one to see it up close, and try picking up the little things",
+  "tidy": "put them back neatly",
+  "photos": [
+    { "src": "", "caption": "us, always", "alt": "Prenup photo 1" },
+    { "src": "", "caption": "golden hour", "alt": "Prenup photo 2" },
+    { "src": "", "caption": "that laugh", "alt": "Prenup photo 3" },
+    { "src": "", "caption": "our favorite", "alt": "Prenup photo 4" },
+    { "src": "", "caption": "hold my hand", "alt": "Prenup photo 5" },
+    { "src": "", "caption": "forever starts here", "alt": "Prenup photo 6" },
+    { "src": "", "caption": "say cheese", "alt": "Prenup photo 7" },
+    { "src": "", "caption": "my person", "alt": "Prenup photo 8" },
+    { "src": "", "caption": "just us two", "alt": "Prenup photo 9" }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "kicker": "the people standing with us",
+  "title": "Bridal entourage",
+  "groom": "[GROOM'S FULL NAME]",
+  "bride": "[BRIDE'S FULL NAME]",
+  "rows": [
+    {
+      "columns": 2,
+      "divider": true,
+      "groups": [
+        { "role": "Parents of the groom", "names": ["[FATHER OF THE GROOM]", "[MOTHER OF THE GROOM]"] },
+        { "role": "Parents of the bride", "names": ["[FATHER OF THE BRIDE]", "[MOTHER OF THE BRIDE]"] }
+      ]
+    },
+    {
+      "columns": 2,
+      "divider": true,
+      "groups": [
+        { "role": "Principal sponsors", "names": ["[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]"] },
+        { "role": "Principal sponsors", "names": ["[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]"] }
+      ]
+    },
+    {
+      "columns": 2,
+      "divider": false,
+      "groups": [
+        { "role": "Best man", "names": ["[BEST MAN]"] },
+        { "role": "Maid of honor", "names": ["[MAID OF HONOR]"] }
+      ]
+    },
+    {
+      "columns": 3,
+      "divider": true,
+      "groups": [
+        { "role": "To light our path", "names": ["[CANDLE SPONSOR]", "[CANDLE SPONSOR]"] },
+        { "role": "To clothe us as one", "names": ["[VEIL SPONSOR]", "[VEIL SPONSOR]"] },
+        { "role": "To bind us together", "names": ["[CORD SPONSOR]", "[CORD SPONSOR]"] }
+      ]
+    },
+    {
+      "columns": 2,
+      "divider": false,
+      "groups": [
+        { "role": "Groomsmen", "names": ["[GROOMSMAN]", "[GROOMSMAN]", "[GROOMSMAN]", "[GROOMSMAN]"] },
+        { "role": "Bridesmaids", "names": ["[BRIDESMAID]", "[BRIDESMAID]", "[BRIDESMAID]", "[BRIDESMAID]"] }
+      ]
+    },
+    {
+      "columns": 3,
+      "divider": false,
+      "groups": [
+        { "role": "Ring bearer", "names": ["[RING BEARER]"] },
+        { "role": "Coin bearer", "names": ["[COIN BEARER]"] },
+        { "role": "Bible bearer", "names": ["[BIBLE BEARER]"] }
+      ]
+    }
+  ]
+}

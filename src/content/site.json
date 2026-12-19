@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "title": "Jerald & Regine"
+  },
+  "couple": {
+    "first": "Jerald",
+    "second": "Regine",
+    "monogram": "J&R"
+  },
+  "loader": {
+    "note": "you're invited",
+    "caption": "sealed with love, opening your invitation"
+  },
+  "hero": {
+    "eyebrow": "Together with their families",
+    "tagline": "invite you to celebrate their wedding",
+    "date": "[DAY, MONTH DATE, YEAR]",
+    "time": "[TIME]",
+    "venue": "[VENUE NAME], [CITY]",
+    "button": "RSVP",
+    "scrollHint": "scroll to read the letter ↓"
+  },
+  "letter": {
+    "greeting": "Dear family & friends,",
+    "body": "We're getting married, and it wouldn't feel right without you there. Come celebrate with us among the flowers, with good food, music and the people we love most.",
+    "signoff": "with love, Jerald & Regine"
+  },
+  "menu": [
+    { "label": "The invitation", "target": "top" },
+    { "label": "Our photos", "target": "photos" },
+    { "label": "Getting there", "target": "location" },
+    { "label": "Schedule", "target": "schedule" },
+    { "label": "Entourage", "target": "entourage" },
+    { "label": "What to wear", "target": "attire" },
+    { "label": "Gift guide", "target": "gifts" },
+    { "label": "RSVP", "target": "rsvp" }
+  ],
+  "footer": {
+    "date": "[WEDDING DATE]",
+    "hashtag": "[#YOURHASHTAG]",
+    "replay": "open the envelope again"
+  }
+}

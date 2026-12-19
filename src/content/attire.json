@@ -1,0 +1,25 @@
+{
+  "kicker": "a little inspo, so there's nothing to worry about",
+  "title": "What to wear",
+  "intro": "Come in spring colors: soft pastels, florals and light fabrics. These shades are a good place to start.",
+  "palette": [
+    { "name": "Blush", "color": "#F2B8C6" },
+    { "name": "Lilac", "color": "#D9C9EE" },
+    { "name": "Butter", "color": "#F6DE9C" },
+    { "name": "Sage", "color": "#BFD8BC" },
+    { "name": "Peach", "color": "#F7CDB0" }
+  ],
+  "inspo": [
+    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 1" },
+    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 2" },
+    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 3" },
+    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 4" },
+    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 5" },
+    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 6" }
+  ],
+  "notes": [
+    { "label": "For her", "text": "[DRESS LENGTH AND STYLE]" },
+    { "label": "For him", "text": "[SUIT, BARONG OR SMART CASUAL]" },
+    { "label": "Kindly avoid", "text": "[COLORS TO AVOID]" }
+  ]
+}

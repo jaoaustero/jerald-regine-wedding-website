@@ -1,0 +1,27 @@
+{
+  "kicker": "from the church to the reception",
+  "title": "Getting there",
+  "hint": "Hover a place for a peek, click it to open the location in Google Maps",
+  "travelTime": "30–40 mins",
+  "travelNote": "by car, give or take",
+  "mapNote": "a little map, not to scale",
+  "mapLink": "Open in Google Maps",
+  "church": {
+    "label": "The ceremony",
+    "pin": "the church",
+    "name": "Minor Basilica of San Sebastian",
+    "address": "Plaza del Carmen, Quiapo, Manila",
+    "time": "[CEREMONY TIME]",
+    "mapUrl": "https://maps.app.goo.gl/DSdvwTTgdR81JXyr5",
+    "photo": ""
+  },
+  "reception": {
+    "label": "The reception",
+    "pin": "the reception",
+    "name": "Light of Love Events Place",
+    "address": "[STREET ADDRESS], Quezon City",
+    "time": "[RECEPTION TIME]",
+    "mapUrl": "https://maps.app.goo.gl/5ArqHG5FeMt5mNNY8",
+    "photo": ""
+  }
+}

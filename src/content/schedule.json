@@ -1,0 +1,13 @@
+{
+  "kicker": "how the day will go",
+  "title": "Schedule",
+  "events": [
+    { "time": "[TIME]", "title": "Guests arrive" },
+    { "time": "[TIME]", "title": "The ceremony" },
+    { "time": "[TIME]", "title": "Photos with family & friends" },
+    { "time": "[TIME]", "title": "Cocktails" },
+    { "time": "[TIME]", "title": "Reception & dinner" },
+    { "time": "[TIME]", "title": "First dance & toasts" },
+    { "time": "[TIME]", "title": "Send-off" }
+  ]
+}

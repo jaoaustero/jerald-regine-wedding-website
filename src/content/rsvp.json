@@ -1,0 +1,13 @@
+{
+  "kicker": "kindly reply by",
+  "deadline": "[RSVP DATE]",
+  "title": "Will you join us?",
+  "maxSeats": 8,
+  "endpoint": "",
+  "fallbackEmail": "",
+  "extraFields": {},
+  "thanks": {
+    "title": "thank you, your reply is on its way",
+    "body": "We've noted it down and can't wait to celebrate with you."
+  }
+}
