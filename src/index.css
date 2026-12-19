@@ -1,0 +1,397 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #fcfaf6;
+  --color-card: #fffefb;
+  --color-ink: #2f3a33;
+  --color-sage: #4f6753;
+  --color-leaf: #55705a;
+  --color-rose: #b4536b;
+  --color-rose-deep: #a8475f;
+  --color-blush: #f2b8c6;
+  --color-lilac: #d9c9ee;
+  --color-butter: #f6de9c;
+  --color-mint: #bfd8bc;
+  --color-peach: #f7cdb0;
+
+  --font-serif: 'Playfair Display Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat Variable', 'Segoe Script', cursive;
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a {
+    color: var(--color-ink);
+  }
+  a:hover {
+    color: var(--color-rose);
+  }
+  button {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: #6b7a6f;
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rose);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .font-hand {
+    font-weight: 500;
+  }
+}
+
+/* Handwritten form fields: the wobbly line under each one is its border. */
+.field {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--color-ink);
+}
+label:focus-within .field-line path {
+  stroke: var(--color-rose);
+  stroke-width: 2;
+}
+
+/* ---------- Opening envelope ---------- */
+.ld {
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.ld.s-peel {
+  transform: translateY(-118%);
+  pointer-events: none;
+}
+.ldt {
+  transition: opacity 0.4s;
+}
+.s-seal .ldt {
+  opacity: 0;
+}
+.envp {
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+.s-out .envp {
+  transform: translateY(120vh);
+}
+.flap {
+  z-index: 4;
+  transform-origin: 50% 0;
+  transition:
+    transform 0.9s cubic-bezier(0.5, 0, 0.2, 1),
+    z-index 0s 0.42s;
+}
+.s-open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+.ld.s-out .flap {
+  transform: translateY(120vh) rotateX(180deg);
+  transition: transform 0.9s cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+.note {
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1) 0.75s;
+}
+.s-open .note {
+  transform: translateY(-42%);
+}
+.ld.s-out .note {
+  transform: translateY(-340%) rotate(-5deg);
+  transition: transform 0.95s cubic-bezier(0.5, 0, 0.7, 0.3);
+}
+.seal {
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.5s ease,
+    opacity 0.45s ease;
+}
+.s-seal .seal {
+  transform: translate(-50%, -62%) scale(1.3) rotate(12deg);
+  opacity: 0;
+}
+
+/* ---------- Entrances ---------- */
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.hero.in .up {
+  animation: up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero.in .up2 {
+  animation-delay: 0.18s;
+}
+.hero.in .up3 {
+  animation-delay: 0.36s;
+}
+@supports (animation-timeline: view()) {
+  .rise {
+    animation: up linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 45%;
+  }
+}
+
+/* ---------- Flowers ---------- */
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+.sway {
+  animation: sway 5s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+}
+
+/* ---------- Menu ---------- */
+.burger path {
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s;
+  transform-origin: 20px 20px;
+}
+.burger.on .b1 {
+  transform: rotate(45deg) translateY(8px);
+}
+.burger.on .b2 {
+  opacity: 0;
+}
+.burger.on .b3 {
+  transform: rotate(-45deg) translateY(-8px);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+.menu {
+  animation: drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Little objects that fall off the page ---------- */
+.obj {
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.obj:hover,
+.obj:focus-visible {
+  transform: scale(1.2) rotate(-9deg);
+}
+.obj svg {
+  display: block;
+  width: 100%;
+  animation: bob 4.5s ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+  to {
+    transform: translateY(9px) rotate(5deg);
+  }
+}
+.obj.fall {
+  animation: fall 1.4s cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
+  pointer-events: none;
+}
+@keyframes fall {
+  12% {
+    transform: translateY(-16px) rotate(-10deg);
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1500px) rotate(80deg);
+    opacity: 0;
+  }
+}
+.obj.back {
+  animation: dropin 0.9s cubic-bezier(0.3, 1.25, 0.5, 1) both;
+}
+@keyframes dropin {
+  from {
+    transform: translateY(-420px) rotate(-40deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+/* ---------- Photo pile ---------- */
+.pile {
+  --w: clamp(130px, 19vw, 230px);
+}
+.ph {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: rotate(var(--r, -3deg));
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s,
+    translate 0.75s cubic-bezier(0.3, 1.25, 0.5, 1) var(--d, 0s);
+}
+.ph:hover,
+.ph:focus-within {
+  transform: rotate(0deg) translateY(-8px) scale(1.04);
+  box-shadow: 0 22px 40px -18px rgb(47 58 51 / 0.5);
+  z-index: 5;
+}
+.ph.top {
+  z-index: 6;
+}
+.ph.drag,
+.ph.drag:hover {
+  cursor: grabbing;
+  transition: none;
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 30px 50px -18px rgb(47 58 51 / 0.55);
+  z-index: 7;
+}
+.ph img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(4deg) scale(0.9);
+  }
+}
+.lightbox-card {
+  animation: popin 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox > * {
+  cursor: auto;
+}
+.lightbox::backdrop {
+  background: rgb(47 58 51 / 0.5);
+  animation: fadein 0.3s ease;
+}
+
+/* ---------- Pen strokes that draw themselves ---------- */
+.ink path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 0.9s ease;
+}
+.ph:hover .ink path,
+.ph:focus-within .ink path,
+.ink.on path,
+.pick:has(:checked) .ink path {
+  stroke-dashoffset: 0;
+}
+.pick:has(:checked) {
+  color: var(--color-rose);
+}
+.pick:has(:focus-visible) {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Map ---------- */
+.spot {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.spot:hover,
+.spot:focus-visible {
+  transform: translateY(-6px) scale(1.05);
+  z-index: 5;
+}
+.pop {
+  opacity: 0;
+  transform: translateY(10px) rotate(-4deg) scale(0.94);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.spot:hover .pop,
+.spot:focus-visible .pop {
+  opacity: 1;
+  transform: rotate(-2deg);
+  pointer-events: auto;
+}
+.route {
+  stroke-dasharray: 14 12;
+  animation: march 1.2s linear infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+.car {
+  offset-path: path('M255 340 C 300 440, 420 470, 510 360 S 610 170, 715 190');
+  offset-distance: 62%;
+  offset-rotate: auto;
+  animation: drive 9s ease-in-out infinite;
+}
+@keyframes drive {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .obj.fall {
+    visibility: hidden;
+  }
+}
