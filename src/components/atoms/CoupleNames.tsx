@@ -3,9 +3,9 @@
  * element that sets the size.
  */
 export function CoupleNames({ first, second }: { first: string; second: string }) {
-  return (
-    <>
-      <span>{first}</span> <span className="text-rose italic">&amp;</span> <span>{second}</span>
-    </>
-  )
+	return (
+		<>
+			<span>{first}</span> <span className="text-rose italic">&amp;</span> <span>{second}</span>
+		</>
+	)
 }

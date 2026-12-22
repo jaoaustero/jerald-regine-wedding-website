@@ -3,32 +3,32 @@ import { Picture } from '../atoms/Picture'
 import { Tape } from '../atoms/Tape'
 
 type Props = {
-  src: string
-  alt: string
-  caption: string
-  /** Placeholder colour while there is no picture. */
-  tint: string
-  /** Aspect ratio class for the picture. */
-  ratio?: string
-  tape: { width?: number; color: string; rotate: number }
-  /** Size classes for the caption. */
-  captionClass?: string
-  className?: string
-  style?: CSSProperties
-  /** Extras drawn over the frame, such as a doodle. */
-  children?: ReactNode
+	src: string
+	alt: string
+	caption: string
+	/** Placeholder colour while there is no picture. */
+	tint: string
+	/** Aspect ratio class for the picture. */
+	ratio?: string
+	tape: { width?: number; color: string; rotate: number }
+	/** Size classes for the caption. */
+	captionClass?: string
+	className?: string
+	style?: CSSProperties
+	/** Extras drawn over the frame, such as a doodle. */
+	children?: ReactNode
 }
 
 /**
  * A photo in a white frame with a handwritten caption, held up by a strip of tape.
  */
 export function Polaroid({ src, alt, caption, tint, ratio = 'aspect-[4/5]', tape, captionClass = 'text-[22px]', className = '', style, children }: Props) {
-  return (
-    <figure className={`relative m-0 bg-card text-center ${className}`} style={style}>
-      <Tape {...tape} />
-      <Picture src={src} alt={alt} tint={tint} className={ratio} />
-      <figcaption className={`pt-1.5 font-hand leading-tight ${captionClass}`}>{caption}</figcaption>
-      {children}
-    </figure>
-  )
+	return (
+		<figure className={`relative m-0 bg-card text-center ${className}`} style={style}>
+			<Tape {...tape} />
+			<Picture src={src} alt={alt} tint={tint} className={ratio} />
+			<figcaption className={`pt-1.5 font-hand leading-tight ${captionClass}`}>{caption}</figcaption>
+			{children}
+		</figure>
+	)
 }

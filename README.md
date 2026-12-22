@@ -11,6 +11,7 @@ npm install
 npm run dev      # local preview
 npm run build    # production build in dist/
 npm run preview  # serve the production build
+npm run format   # format every file to match .editorconfig
 ```
 
 Needs Node 20 or newer.
@@ -19,16 +20,16 @@ Needs Node 20 or newer.
 
 Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder waiting for the real detail.
 
-| File | What it holds |
-| --- | --- |
-| `site.json` | Names, monogram, hero wording, date, venue, the letter, menu labels, footer |
-| `photos.json` | Prenup photos and captions |
-| `location.json` | Church and reception: names, addresses, times, Google Maps links, travel time |
-| `schedule.json` | Time and title of each part of the day |
-| `entourage.json` | The couple's full names and every entourage group |
-| `attire.json` | Colour palette, outfit photos and dress notes |
-| `gifts.json` | Gift guide wording and optional bank or e-wallet details |
-| `rsvp.json` | Reply deadline, seat limit and where replies are sent |
+| File             | What it holds                                                                 |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `site.json`      | Names, monogram, hero wording, date, venue, the letter, menu labels, footer   |
+| `photos.json`    | Prenup photos and captions                                                    |
+| `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time |
+| `schedule.json`  | Time and title of each part of the day                                        |
+| `entourage.json` | The couple's full names and every entourage group                             |
+| `attire.json`    | Colour palette, outfit photos and dress notes                                 |
+| `gifts.json`     | Gift guide wording and optional bank or e-wallet details                      |
+| `rsvp.json`      | Reply deadline, seat limit and where replies are sent                         |
 
 ### Photos
 

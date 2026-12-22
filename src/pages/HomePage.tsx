@@ -17,18 +17,18 @@ import { InvitationTemplate } from '../components/templates/InvitationTemplate'
  * The whole site: one page that opens like a letter and reads top to bottom.
  */
 export function HomePage() {
-  const intro = useIntro(preloadList)
-  const loader = intro.stage !== 'done' && <Loader stage={intro.stage} pct={intro.pct} couple={site.couple} text={site.loader} />
-  return (
-    <InvitationTemplate overlay={loader} header={<Hero entered={intro.heroIn} />} footer={<Footer onReplay={intro.replay} />}>
-      <Letter />
-      <Photos />
-      <Location />
-      <Schedule />
-      <Entourage />
-      <Attire />
-      <Gifts />
-      <Rsvp />
-    </InvitationTemplate>
-  )
+	const intro = useIntro(preloadList)
+	const loader = intro.stage !== 'done' && <Loader stage={intro.stage} pct={intro.pct} couple={site.couple} text={site.loader} />
+	return (
+		<InvitationTemplate overlay={loader} header={<Hero entered={intro.heroIn} />} footer={<Footer onReplay={intro.replay} />}>
+			<Letter />
+			<Photos />
+			<Location />
+			<Schedule />
+			<Entourage />
+			<Attire />
+			<Gifts />
+			<Rsvp />
+		</InvitationTemplate>
+	)
 }

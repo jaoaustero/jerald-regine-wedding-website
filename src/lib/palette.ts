@@ -9,12 +9,12 @@ export const PETALS = ['#F2B8C6', '#D9C9EE', '#F6DE9C', '#BFD8BC', '#F7CDB0']
 
 /** Background colour of each kind of paper sheet. */
 export const TONES = {
-  paper: '#FCFAF6',
-  cream: '#F4EFE4',
-  lilac: '#F1EEF7',
-  sage: '#EDF3EA',
-  blush: '#FBF1F1',
-  green: '#E9F0E6',
+	paper: '#FCFAF6',
+	cream: '#F4EFE4',
+	lilac: '#F1EEF7',
+	sage: '#EDF3EA',
+	blush: '#FBF1F1',
+	green: '#E9F0E6',
 }
 
 export type Tone = keyof typeof TONES
@@ -25,5 +25,5 @@ export type Tone = keyof typeof TONES
  * @param index Any whole number.
  */
 export function cycle<T>(list: readonly T[], index: number): T {
-  return list[((index % list.length) + list.length) % list.length]
+	return list[((index % list.length) + list.length) % list.length]
 }

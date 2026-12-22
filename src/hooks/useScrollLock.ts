@@ -5,11 +5,11 @@ import { useEffect } from 'react'
  * @param locked Whether scrolling is currently blocked.
  */
 export function useScrollLock(locked: boolean): void {
-  useEffect(() => {
-    if (!locked) return
-    document.documentElement.style.overflow = 'hidden'
-    return () => {
-      document.documentElement.style.overflow = ''
-    }
-  }, [locked])
+	useEffect(() => {
+		if (!locked) return
+		document.documentElement.style.overflow = 'hidden'
+		return () => {
+			document.documentElement.style.overflow = ''
+		}
+	}, [locked])
 }
