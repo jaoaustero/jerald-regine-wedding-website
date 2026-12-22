@@ -1,11 +1,12 @@
 {
   "meta": {
-    "title": "Jerald & Regine"
+    "title": "Jerald & Regine's Wedding"
   },
   "couple": {
     "first": "Jerald",
     "second": "Regine",
-    "monogram": "J&R"
+    "monogram": "J&R",
+    "hashtag": "#RegineIsJaoOne"
   },
   "loader": {
     "note": "you're invited",
@@ -14,11 +15,11 @@
   "hero": {
     "eyebrow": "Together with their families",
     "tagline": "invite you to celebrate their wedding",
-    "date": "[DAY, MONTH DATE, YEAR]",
-    "time": "[TIME]",
-    "venue": "[VENUE NAME], [CITY]",
+    "date": "8th of September, 2027",
+    "time": "02:30 PM",
+    "venue": "Minor Basilica of San Sebastian, Quiapo, Manila",
     "button": "RSVP",
-    "scrollHint": "scroll to read the letter ↓"
+    "scrollHint": "scroll to read the letter"
   },
   "letter": {
     "greeting": "Dear family & friends,",
@@ -36,8 +37,7 @@
     { "label": "RSVP", "target": "rsvp" }
   ],
   "footer": {
-    "date": "[WEDDING DATE]",
-    "hashtag": "[#YOURHASHTAG]",
+    "date": "8th of September, 2027",
     "replay": "open the envelope again"
   }
 }

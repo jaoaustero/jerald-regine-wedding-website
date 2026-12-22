@@ -1,31 +1,31 @@
 {
   "kicker": "the people standing with us",
   "title": "Bridal entourage",
-  "groom": "[GROOM'S FULL NAME]",
-  "bride": "[BRIDE'S FULL NAME]",
+  "groom": "Jerald D. Austero",
+  "bride": "Regine O. Mediola",
   "rows": [
     {
       "columns": 2,
       "divider": true,
       "groups": [
-        { "role": "Parents of the groom", "names": ["[FATHER OF THE GROOM]", "[MOTHER OF THE GROOM]"] },
-        { "role": "Parents of the bride", "names": ["[FATHER OF THE BRIDE]", "[MOTHER OF THE BRIDE]"] }
+        { "role": "Parents of the groom", "names": ["Joseph Austero", "Joan Di"] },
+        { "role": "Parents of the bride", "names": ["Romeo Mendiola", "Marietta Mendiola"] }
       ]
     },
     {
       "columns": 2,
       "divider": true,
       "groups": [
-        { "role": "Principal sponsors", "names": ["[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]"] },
-        { "role": "Principal sponsors", "names": ["[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]"] }
+        { "role": "Principal sponsors", "names": ["[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]"] },
+        { "role": "Principal sponsors", "names": ["[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]"] }
       ]
     },
     {
       "columns": 2,
       "divider": false,
       "groups": [
-        { "role": "Best man", "names": ["[BEST MAN]"] },
-        { "role": "Maid of honor", "names": ["[MAID OF HONOR]"] }
+        { "role": "Best man", "names": ["Jaycee Mariano"] },
+        { "role": "Maid of honor", "names": ["Honey Nabong"] }
       ]
     },
     {
@@ -41,8 +41,35 @@
       "columns": 2,
       "divider": false,
       "groups": [
-        { "role": "Groomsmen", "names": ["[GROOMSMAN]", "[GROOMSMAN]", "[GROOMSMAN]", "[GROOMSMAN]"] },
-        { "role": "Bridesmaids", "names": ["[BRIDESMAID]", "[BRIDESMAID]", "[BRIDESMAID]", "[BRIDESMAID]"] }
+        {
+          "role": "Groomsmen",
+          "names": [
+            "Rome Isaac Mendiola",
+            "Romeo Neil Mendiola",
+            "Romeo Mendiola Jr.",
+            "Derrick Sandoval",
+            "Kyle Patrick Asuncion",
+            "Jaycee Mariano",
+            "Renzo Baranda",
+            "Jeonneil Blanco",
+            "Kenneth Mecija"
+          ]
+        },
+        {
+          "role": "Bridesmaids",
+          "names": [
+            "Rochelle Sandoval",
+            "Sophia Sandoval",
+            "Roma Asuncion",
+            "Eunice Asuncion",
+            "Krishamae Papa",
+            "Honey Nabong",
+            "Amielle Santos",
+            "Haezyl Marcelo",
+            "Camille Atanacio",
+            "Maureen Llanes"
+          ]
+        }
       ]
     },
     {

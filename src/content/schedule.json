@@ -2,12 +2,12 @@
   "kicker": "how the day will go",
   "title": "Schedule",
   "events": [
-    { "time": "[TIME]", "title": "Guests arrive" },
-    { "time": "[TIME]", "title": "The ceremony" },
-    { "time": "[TIME]", "title": "Photos with family & friends" },
-    { "time": "[TIME]", "title": "Cocktails" },
-    { "time": "[TIME]", "title": "Reception & dinner" },
-    { "time": "[TIME]", "title": "First dance & toasts" },
-    { "time": "[TIME]", "title": "Send-off" }
+    { "time": "01:30 PM", "title": "Guests arrive" },
+    { "time": "02:15 PM", "title": "The ceremony" },
+    { "time": "04:00 PM", "title": "Photos with family & friends" },
+    { "time": "05:00 PM", "title": "Reception & dinner" },
+    { "time": "05:30 PM", "title": "Cocktails" },
+    { "time": "06:00 PM", "title": "First dance & toasts" },
+    { "time": "08:00 PM", "title": "Send-off" }
   ]
 }
