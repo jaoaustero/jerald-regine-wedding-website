@@ -3,6 +3,7 @@ import { Sprig } from '../atoms/Sprig'
 import { Invitation } from '../molecules/Invitation'
 import type { PlaythingSpec } from '../molecules/Plaything'
 import { PlaythingSet } from '../molecules/PlaythingSet'
+import { ScrollHint } from '../molecules/ScrollHint'
 import { Sheet } from '../molecules/Sheet'
 import { SiteNav } from './SiteNav'
 
@@ -29,12 +30,12 @@ export function Hero({ entered }: { entered: boolean }) {
 			flat
 			className={`hero flex min-h-svh flex-col items-center px-6 pt-7 pb-[72px] ${entered ? 'in' : ''}`}
 		>
-			<SiteNav mark={couple.monogram.replace('&', ' & ')} items={menu} />
+			<SiteNav mark={couple.monogram.replace('&', ' & ')} hashtag={couple.hashtag} items={menu} />
 			<PlaythingSet items={PLAYTHINGS} />
 			<Sprig className="bottom-10 left-[max(-30px,4vw-60px)] w-[clamp(110px,17vw,250px)]" />
 			<Sprig flip delay={-2} className="top-[110px] right-[max(-30px,4vw-60px)] w-[clamp(100px,15vw,220px)]" />
 			<Invitation couple={couple} hero={hero} />
-			<p className="m-0 font-hand text-[22px] text-sage">{hero.scrollHint}</p>
+			<ScrollHint text={hero.scrollHint} target="letter" />
 		</Sheet>
 	)
 }

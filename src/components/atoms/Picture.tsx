@@ -6,6 +6,8 @@ type Props = {
 	alt: string
 	/** Placeholder background colour. */
 	tint: string
+	/** Which part to keep when the photo is cropped, such as "50% 0%" for the top. */
+	focus?: string
 	/** Aspect ratio class, such as "aspect-[4/5]". */
 	className?: string
 }
@@ -13,9 +15,9 @@ type Props = {
 /**
  * A photo from the config, or a tinted placeholder while its "src" is still empty.
  */
-export function Picture({ src, alt, tint, className = '' }: Props) {
+export function Picture({ src, alt, tint, focus, className = '' }: Props) {
 	if (src) {
-		return <img src={asset(src)} alt={alt} draggable={false} className={`block w-full object-cover ${className}`} />
+		return <img src={asset(src)} alt={alt} draggable={false} className={`block w-full object-cover ${className}`} style={{ objectPosition: focus }} />
 	}
 	return (
 		<span

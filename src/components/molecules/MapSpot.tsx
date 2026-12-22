@@ -21,19 +21,24 @@ type Props = {
 	className: string
 	/** Where the hover card sits relative to the building. */
 	popClass: string
+	/** Whether the pointing hand is on this building. */
+	nudged: boolean
+	/** Called when the building is pressed. */
+	onVisit: () => void
 }
 
 /**
  * A building on the map. Hovering shows its photo; clicking opens Google Maps.
  */
-export function MapSpot({ place, letter, drawing, className, popClass }: Props) {
+export function MapSpot({ place, letter, drawing, className, popClass, nudged, onVisit }: Props) {
 	return (
 		<a
 			href={place.mapUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label={`${place.label}, ${place.name}: open in Google Maps`}
-			className={`spot absolute block text-center no-underline ${className}`}
+			onClick={onVisit}
+			className={`spot nudge-target absolute block text-center no-underline ${nudged ? 'nudged' : ''} ${className}`}
 		>
 			<span
 				aria-hidden="true"

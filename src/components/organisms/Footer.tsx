@@ -2,6 +2,7 @@ import { site } from '../../content'
 import { usePlaythings } from '../../context/Playthings'
 import { Button } from '../atoms/Button'
 import { CoupleNames } from '../atoms/CoupleNames'
+import { Hashtag } from '../atoms/Hashtag'
 import { WobblyLine } from '../atoms/WobblyLine'
 import { Sheet } from '../molecules/Sheet'
 
@@ -25,8 +26,9 @@ export function Footer({ onReplay }: { onReplay: () => void }) {
 			<p className="m-0 font-serif text-[34px] leading-tight">
 				<CoupleNames first={couple.first} second={couple.second} />
 			</p>
-			<p className="m-0 text-[13px] tracking-[.2em] text-sage uppercase">
-				{footer.date} · {footer.hashtag}
+			<p className="m-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+				<span className="text-[13px] tracking-[.2em] text-sage uppercase">{footer.date}</span>
+				<Hashtag tag={couple.hashtag} className="text-[28px]" />
 			</p>
 			<Button variant="hand" onClick={replay}>
 				{footer.replay}

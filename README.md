@@ -33,7 +33,14 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 
 ### Photos
 
-Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then set the matching `"src"` in the JSON, for example `"src": "/photos/01.jpg"`. An empty `"src"` shows a tinted placeholder. The opening envelope waits until every listed picture has loaded.
+Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then set the matching `"src"` in the JSON, for example `"src": "/photos/01.jpg"`. An empty `"src"` shows a tinted placeholder. The opening envelope waits until every listed picture has loaded, so list small web copies rather than camera originals. The prenup copies in `public/photos/prenup/web/` were made with:
+
+```sh
+cwebp -q 80 -resize 840 0 photo.jpg -o web/photo.webp    # portrait
+cwebp -q 80 -resize 0 1050 photo.jpg -o web/photo.webp   # landscape
+```
+
+Photos are cropped to 4:5. Add `"focus": "50% 0%"` to a prenup photo to choose which part stays in view (left to right, then top to bottom).
 
 ### Entourage
 

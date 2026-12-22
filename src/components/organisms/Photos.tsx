@@ -33,7 +33,7 @@ export function Photos() {
 					{content.tidy}
 				</Button>
 			</SectionHeading>
-			<PhotoPile photos={photos} pile={pile} onOpen={setOpen} />
+			<PhotoPile photos={photos} nudgeText={content.nudge} pile={pile} onOpen={setOpen} />
 			{open >= 0 && <Lightbox photos={photos} index={open} onClose={() => setOpen(-1)} onStep={step} />}
 		</Sheet>
 	)

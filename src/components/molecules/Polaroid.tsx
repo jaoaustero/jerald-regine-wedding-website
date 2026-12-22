@@ -6,6 +6,8 @@ type Props = {
 	src: string
 	alt: string
 	caption: string
+	/** Which part to keep when the photo is cropped, such as "50% 0%" for the top. */
+	focus?: string
 	/** Placeholder colour while there is no picture. */
 	tint: string
 	/** Aspect ratio class for the picture. */
@@ -22,11 +24,23 @@ type Props = {
 /**
  * A photo in a white frame with a handwritten caption, held up by a strip of tape.
  */
-export function Polaroid({ src, alt, caption, tint, ratio = 'aspect-[4/5]', tape, captionClass = 'text-[22px]', className = '', style, children }: Props) {
+export function Polaroid({
+	src,
+	alt,
+	caption,
+	focus,
+	tint,
+	ratio = 'aspect-[4/5]',
+	tape,
+	captionClass = 'text-[22px]',
+	className = '',
+	style,
+	children,
+}: Props) {
 	return (
 		<figure className={`relative m-0 bg-card text-center ${className}`} style={style}>
 			<Tape {...tape} />
-			<Picture src={src} alt={alt} tint={tint} className={ratio} />
+			<Picture src={src} alt={alt} tint={tint} focus={focus} className={ratio} />
 			<figcaption className={`pt-1.5 font-hand leading-tight ${captionClass}`}>{caption}</figcaption>
 			{children}
 		</figure>

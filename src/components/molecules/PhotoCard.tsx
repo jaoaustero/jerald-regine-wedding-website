@@ -8,13 +8,13 @@ const ROTATIONS = [-6, 4, -3, 5, -4, 3, -5, 6, -2]
 const TAPE_ROTATIONS = [-4, 3, -2, 4, -5, 2, -3, 5, -1]
 
 type Props = {
-	photo: { src: string; alt: string; caption: string }
+	photo: { src: string; alt: string; caption: string; focus?: string }
 	index: number
 	/** Resting place in the pile, as fractions of the free space. */
 	slot: { x: number; y: number }
 	/** How far the guest has dragged it, in pixels. */
 	offset: { x: number; y: number }
-	/** "", "top" or "drag top". */
+	/** Any of "top", "drag" and "nudged", separated by spaces. */
 	state: string
 	/** Pointer handlers from usePileDrag. */
 	handlers: HTMLAttributes<HTMLLIElement>
@@ -35,14 +35,14 @@ export function PhotoCard({ photo, index, slot, offset, state, handlers, onOpen 
 		'--d': `${(index % 9) * 0.04}s`,
 	} as CSSProperties
 	return (
-		<li className={`ph list-none bg-card shadow-[0_10px_24px_-14px_rgba(47,58,51,.45)] ${state}`} style={style} onClick={onOpen} {...handlers}>
+		<li className={`ph nudge-target list-none bg-card shadow-[0_10px_24px_-14px_rgba(47,58,51,.45)] ${state}`} style={style} onClick={onOpen} {...handlers}>
 			<Tape fluid={0.54} color={cycle(TAPE_COLORS, index)} rotate={cycle(TAPE_ROTATIONS, index)} />
 			<button
 				type="button"
 				aria-label={`Photo ${index + 1}, ${photo.caption}: drag to move, press to open`}
 				className="block w-full cursor-[inherit] border-0 bg-transparent px-3 pt-3 pb-2 text-center"
 			>
-				<Picture src={photo.src} alt={photo.alt} tint={cycle(TINTS, index)} className="aspect-[4/5]" />
+				<Picture src={photo.src} alt={photo.alt} tint={cycle(TINTS, index)} focus={photo.focus} className="aspect-[4/5]" />
 				<span className="block pt-1.5 font-hand text-[clamp(18px,2vw,24px)] leading-tight">{photo.caption}</span>
 			</button>
 			<Doodle index={index} />

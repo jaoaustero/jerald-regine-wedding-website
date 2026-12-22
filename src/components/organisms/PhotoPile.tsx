@@ -1,9 +1,13 @@
 import type { PileDrag } from '../../hooks/usePileDrag'
-import { pileHeight, pileSlot } from '../../lib/pile'
+import { useNudge } from '../../hooks/useNudge'
+import { pileHeight, pilePoint, pileSlot } from '../../lib/pile'
+import { HandNudge, type NudgeText } from '../molecules/HandNudge'
 import { PhotoCard } from '../molecules/PhotoCard'
 import type { PlaythingSpec } from '../molecules/Plaything'
 import { PlaythingSet } from '../molecules/PlaythingSet'
 
+/** Photos the pointing hand visits, kept near the middle so its label stays on screen. */
+const TOUR = [1, 4, 3, 7]
 const SIZE = 'z-[8] w-[clamp(50px,7vw,92px)]'
 const PLAYTHINGS: PlaythingSpec[] = [
 	{ id: 'pile-dripper', kind: 'dripper', delay: -1, className: `top-[3%] right-0 ${SIZE}` },
@@ -16,7 +20,9 @@ const PLAYTHINGS: PlaythingSpec[] = [
 ]
 
 type Props = {
-	photos: { src: string; alt: string; caption: string }[]
+	photos: { src: string; alt: string; caption: string; focus?: string }[]
+	/** Label on the pointing hand, for mouse and touch guests. */
+	nudgeText: NudgeText
 	/** Drag state from usePileDrag. */
 	pile: PileDrag
 	/** Called with a photo's index when it is pressed without dragging. */
@@ -26,10 +32,13 @@ type Props = {
 /**
  * The photos as a loose overlapping pile, with little objects scattered on top.
  */
-export function PhotoPile({ photos, pile, onOpen }: Props) {
+export function PhotoPile({ photos, nudgeText, pile, onOpen }: Props) {
+	const nudge = useNudge(TOUR.filter((i) => i < photos.length))
+	/** Classes for a photo that is being dragged, is on top, or is being pointed at. */
+	const stateOf = (i: number) => (pile.dragging === i ? 'drag top' : `${pile.top === i ? 'top' : ''} ${nudge.index === i ? 'nudged' : ''}`)
 	return (
-		<div className="pile relative w-full max-w-[860px]" style={{ height: pileHeight(photos.length) }}>
-			<ul className="absolute inset-0 m-0 list-none p-0">
+		<div ref={nudge.ref} className="nudge-area pile relative w-full max-w-[860px]" style={{ height: pileHeight(photos.length) }}>
+			<ul className="absolute inset-0 m-0 list-none p-0" onClickCapture={nudge.stop}>
 				{photos.map((photo, i) => (
 					<PhotoCard
 						key={i}
@@ -37,13 +46,14 @@ export function PhotoPile({ photos, pile, onOpen }: Props) {
 						index={i}
 						slot={pileSlot(i, photos.length)}
 						offset={pile.offsets[i] ?? { x: 0, y: 0 }}
-						state={pile.dragging === i ? 'drag top' : pile.top === i ? 'top' : ''}
+						state={stateOf(i)}
 						handlers={pile.handlers(i)}
 						onOpen={() => !pile.wasDrag() && onOpen(i)}
 					/>
 				))}
 			</ul>
 			<PlaythingSet items={PLAYTHINGS} />
+			{nudge.index >= 0 && <HandNudge at={pilePoint(nudge.index, photos.length)} text={nudgeText} />}
 		</div>
 	)
 }

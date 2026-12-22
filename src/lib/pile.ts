@@ -32,6 +32,19 @@ export function pileSlot(index: number, count: number): { x: number; y: number }
 }
 
 /**
+ * Where the pointing hand touches a photo in the pile, as CSS lengths.
+ * @param index The photo's position in the list.
+ * @param count How many photos there are.
+ */
+export function pilePoint(index: number, count: number): { left: string; top: string } {
+	const { x, y } = pileSlot(index, count)
+	return {
+		left: `calc((100% - var(--w)) * ${x} + var(--w) * 0.55)`,
+		top: `calc((100% - var(--w) * 1.42) * ${y} + var(--w) * 0.62)`,
+	}
+}
+
+/**
  * CSS height of the pile, in terms of the card width variable.
  * @param count How many photos there are.
  */

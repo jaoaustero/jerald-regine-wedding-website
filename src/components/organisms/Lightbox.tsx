@@ -9,7 +9,7 @@ const ARROW =
 	'absolute top-1/2 z-[2] -mt-[26px] flex size-[52px] items-center justify-center rounded-full border-0 bg-card shadow-[0_8px_18px_-10px_rgba(47,58,51,.6)]'
 
 type Props = {
-	photos: { src: string; alt: string; caption: string }[]
+	photos: { src: string; alt: string; caption: string; focus?: string }[]
 	/** Which photo is showing. */
 	index: number
 	onClose: () => void
