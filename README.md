@@ -67,6 +67,12 @@ Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draw
 
 `"drawing"` puts a small moving drawing above a group: `candle`, `veil`, `cord`, `rings`, `coins`, `bible`, `jacket` or `bouquet`. Leave it out for none. With `jacket` and `bouquet`, everyone in the group has a flower of their own, which stands out in the drawing when a guest points at their name. Someone who is also in another group, such as the maid of honor, gets that role written beside their name.
 
+### What to wear
+
+The photos in `"inspo"` hang from a rope, three to a row. On a phone they hang on one long line, with `"swipe"` as the hint below it. Any number of photos works. They are cropped to 3:4, and `"focus"` works here as well.
+
+Pressing a colour from `"palette"` gives it to the photos' paper, the pegs and the flags. Pressing it again takes it off.
+
 ### Guest list
 
 Only names in `guests.json` can reply. Each guest has a full `name` and the most `seats` they may reserve, counting themselves.

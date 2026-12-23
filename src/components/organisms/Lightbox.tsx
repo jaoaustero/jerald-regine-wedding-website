@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react'
+import { useLayoutEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react'
 import { useScrollLock } from '../../hooks/useScrollLock'
 import { cycle, TAPE_COLORS } from '../../lib/palette'
 import { ArrowIcon } from '../atoms/ArrowIcon'
@@ -28,9 +28,11 @@ export function Lightbox({ photos, index, onClose, onStep, turnText }: Props) {
 	const photo = photos[index]
 	useScrollLock(true)
 
-	useEffect(() => {
+	// Closing it just before it goes away lets the browser put the focus back on the photo that was pressed.
+	useLayoutEffect(() => {
 		const dialog = ref.current
 		if (dialog && !dialog.open) dialog.showModal()
+		return () => dialog?.close()
 	}, [])
 
 	/** Lets the arrow keys move through the photos. */

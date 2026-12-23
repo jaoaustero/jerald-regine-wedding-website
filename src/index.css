@@ -1057,6 +1057,161 @@ html:has(.s-unfold) {
 	clip-path: inset(-4px -2px -4px 0);
 }
 
+/* ---------- The outfit photos on the line ---------- */
+/* Each row has a rope that sags: --low is how far down its middle is, --rise how much higher its
+   ends are, and --half how far those are from the middle, counted in photos. --n is how many photos
+   the row has. What hangs on it says where, with --x, and is as far down (--y) as the rope is there. */
+.line-row {
+	--apart: 250px;
+	--low: 38px;
+	--rise: 24px;
+	--half: var(--n) / 2;
+}
+@media (width >= 48rem) {
+	.line-row {
+		--apart: 252px;
+		--low: 43px;
+		--rise: 34px;
+		--half: 2.14;
+	}
+}
+.rope {
+	top: calc(var(--low) - var(--rise));
+	height: var(--rise);
+}
+@media (width >= 48rem) {
+	.rope {
+		left: calc(50% - var(--apart) * var(--half));
+		width: calc(var(--apart) * 2 * var(--half));
+	}
+}
+@media (width < 48rem) {
+	.rope {
+		left: 0;
+		width: 100%;
+	}
+	/* A single piece of rope is at least as wide as the screen. */
+	.line-row:only-child {
+		flex-grow: 1;
+	}
+}
+.on-rope {
+	--y: calc(var(--low) - var(--rise) * (var(--x) / (var(--half))) * (var(--x) / (var(--half))));
+}
+.pennant {
+	top: var(--y);
+	left: calc(50% + var(--apart) * var(--x) - 20px);
+	transform-origin: 50% 2%;
+	animation: pennant 3.4s ease-in-out infinite alternate;
+}
+@keyframes pennant {
+	from {
+		transform: rotate(-5deg) skewX(-3deg);
+	}
+	to {
+		transform: rotate(6deg) skewX(4deg);
+	}
+}
+/* A photo hangs from the top of its peg, 14px above the rope. It stirs, and every 10s a gust catches it. */
+.hanging {
+	margin-top: calc(var(--y) - 14px);
+	transform-origin: 50% 14px;
+	rotate: var(--lean, 0deg);
+	transition: rotate 1.1s cubic-bezier(0.2, 2.3, 0.45, 1);
+	animation: gust 10s ease-in-out infinite;
+	animation-delay: calc(var(--i) * 0.2s - 4s);
+	scroll-snap-align: center;
+}
+[data-swiping] .hanging {
+	transition: rotate 0.16s linear;
+}
+@keyframes gust {
+	0%,
+	100% {
+		transform: rotate(-0.9deg);
+	}
+	14% {
+		transform: rotate(1deg);
+	}
+	28% {
+		transform: rotate(-1deg);
+	}
+	42% {
+		transform: rotate(0.9deg);
+	}
+	50% {
+		transform: rotate(-0.4deg);
+	}
+	58% {
+		transform: rotate(-7deg);
+	}
+	67% {
+		transform: rotate(4.2deg);
+	}
+	76% {
+		transform: rotate(-2.8deg);
+	}
+	85% {
+		transform: rotate(1.7deg);
+	}
+}
+.blown {
+	opacity: 0;
+	animation: blown 10s linear infinite;
+}
+@keyframes blown {
+	0%,
+	50% {
+		opacity: 0;
+		transform: none;
+	}
+	53%,
+	78% {
+		opacity: 1;
+	}
+	86%,
+	100% {
+		opacity: 0;
+		transform: translate(calc(100vw + 80px), 120px) rotate(620deg);
+	}
+}
+/* A new colour runs down over the paper. */
+.wash {
+	animation: wash 0.9s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+@keyframes wash {
+	from {
+		clip-path: inset(0 0 100%);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+/* Where three photos don't fit side by side, the line is swiped along. */
+@media (width < 48rem) {
+	.line {
+		overflow: auto hidden;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+	.line::-webkit-scrollbar {
+		display: none;
+	}
+}
+.swipe-arrow {
+	animation: swipe-arrow 1.8s ease-in-out infinite;
+}
+@keyframes swipe-arrow {
+	from,
+	to {
+		transform: translateX(-4px);
+	}
+	50% {
+		transform: translateX(6px);
+	}
+}
+
 /* ---------- The tear-off calendar ---------- */
 /* Its size follows its font size. The pages still to come show as edges behind the top one. */
 .calendar {

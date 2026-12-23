@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { attire } from '../../content'
+import { usePaint } from '../../hooks/usePaint'
 import { Eyebrow } from '../atoms/Eyebrow'
 import { Sprig } from '../atoms/Sprig'
 import { SectionHeading } from '../molecules/SectionHeading'
 import { Sheet } from '../molecules/Sheet'
 import { Swatch } from '../molecules/Swatch'
 import { Lightbox } from './Lightbox'
-import { OutfitBoard } from './OutfitBoard'
+import { OutfitLine } from './OutfitLine'
 
 /**
  * Flower stems at both sides of the section.
@@ -23,11 +24,13 @@ function AttireFlowers() {
 }
 
 /**
- * What to wear: the colour palette, outfit ideas (press one to see it large) and a few notes.
+ * What to wear: the colour palette, outfit photos on a line (press one to see it large) and a few
+ * notes. Pressing a colour gives it to everything on the line.
  */
 export function Attire() {
 	const looks = attire.inspo
 	const [open, setOpen] = useState(-1)
+	const { paint, pick } = usePaint()
 	/** Moves to the previous or next look, wrapping around. */
 	const step = (by: number) => setOpen((i) => (i + by + looks.length) % looks.length)
 
@@ -37,12 +40,15 @@ export function Attire() {
 			<SectionHeading id="attire" kicker={attire.kicker} title={attire.title} className="max-w-[620px]">
 				<p className="mt-1.5 mb-0">{attire.intro}</p>
 			</SectionHeading>
-			<ul aria-label="Colour palette" className="rise m-0 flex list-none flex-wrap justify-center gap-x-[30px] gap-y-4 p-0">
-				{attire.palette.map((shade) => (
-					<Swatch key={shade.name} {...shade} />
+			<ul
+				aria-label="Colour palette, press a colour to see the photos in it"
+				className="rise m-0 flex list-none flex-wrap justify-center gap-x-[2.6vw] gap-y-4 p-0 sm:gap-x-[26px]"
+			>
+				{attire.palette.map((shade, i) => (
+					<Swatch key={shade.name} {...shade} picked={paint.now === i} onPick={() => pick(i)} />
 				))}
 			</ul>
-			<OutfitBoard looks={looks} onOpen={setOpen} />
+			<OutfitLine looks={looks} palette={attire.palette.map((shade) => shade.color)} paint={paint} swipe={attire.swipe} onOpen={setOpen} />
 			{open >= 0 && <Lightbox photos={looks} index={open} onClose={() => setOpen(-1)} onStep={step} />}
 			<dl className="rise m-0 flex flex-wrap justify-center gap-x-10 gap-y-2 text-center">
 				{attire.notes.map((note) => (
