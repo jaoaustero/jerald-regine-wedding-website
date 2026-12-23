@@ -2,10 +2,10 @@ import { rsvp } from '../content'
 import type { Guest } from './guests'
 
 /**
- * Whether replies are only pretended to be sent. That is so on your own copy of the site ("npm run dev"),
- * until rsvp.json says where replies go. The site guests visit never pretends.
+ * Whether replies are only pretended to be sent. That is so everywhere, the site guests visit included, while
+ * "pretend" is on in rsvp.json, and on your own copy ("npm run dev") until rsvp.json says where replies go.
  */
-const PRETENDS = import.meta.env.DEV && !rsvp.endpoint && !rsvp.fallbackEmail
+const PRETENDS = rsvp.pretend || (import.meta.env.DEV && !rsvp.endpoint && !rsvp.fallbackEmail)
 
 export type Reply = {
 	email: string

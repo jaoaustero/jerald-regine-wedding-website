@@ -2,6 +2,7 @@
   "kicker": "kindly reply by",
   "deadline": "August 8, 2027",
   "title": "Will you join us?",
+  "pretend": true,
   "endpoint": "",
   "fallbackEmail": "",
   "extraFields": {},
