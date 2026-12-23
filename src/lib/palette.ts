@@ -15,6 +15,8 @@ export const TONES = {
 	sage: '#EDF3EA',
 	blush: '#FBF1F1',
 	green: '#E9F0E6',
+	/** A deeper green, so the sheet under the hero stands out from it. */
+	meadow: '#E1EADB',
 }
 
 export type Tone = keyof typeof TONES

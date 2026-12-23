@@ -14,7 +14,7 @@ const PLAYTHINGS: PlaythingSpec[] = [
 export function Letter() {
 	const { letter } = site
 	return (
-		<Sheet id="letter" label="A note from the couple" tone="cream" seed={11} className="flex justify-center px-6 pt-[170px] pb-[230px]">
+		<Sheet id="letter" label="A note from the couple" tone="meadow" seed={11} className="flex justify-center px-6 pt-[170px] pb-[230px]">
 			<PlaythingSet items={PLAYTHINGS} />
 			<article className="rise relative flex max-w-[640px] flex-col items-center gap-[18px] text-center">
 				<p className="m-0 font-hand text-[34px] leading-tight text-rose-deep">{letter.greeting}</p>

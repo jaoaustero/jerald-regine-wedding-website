@@ -18,7 +18,7 @@ type Props = {
  */
 export function Invitation({ couple, hero, titleRef }: Props) {
 	return (
-		<div className="relative flex max-w-[900px] grow flex-col items-center justify-center gap-[26px] py-12 text-center">
+		<div className="relative flex max-w-[900px] grow flex-col items-center justify-center gap-[clamp(16px,2.8svh,26px)] py-[clamp(12px,4svh,48px)] text-center">
 			<Eyebrow spacing="wide" className="reveal text-[13px]">
 				{hero.eyebrow}
 			</Eyebrow>

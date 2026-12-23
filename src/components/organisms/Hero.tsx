@@ -42,7 +42,8 @@ type Props = {
 
 /**
  * The first sheet: navigation and the invitation itself. It starts as the letter
- * from the envelope, with only the names on it.
+ * from the envelope, with only the names on it. It stops a little short of the
+ * bottom of the screen, so the top of the next sheet shows that the page goes on.
  */
 export function Hero({ unfolding, entered, titleRef }: Props) {
 	const { couple, hero, menu } = site
@@ -53,7 +54,7 @@ export function Hero({ unfolding, entered, titleRef }: Props) {
 			tone="paper"
 			seed={1}
 			flat
-			className={`hero flex min-h-svh flex-col items-center px-6 pt-7 pb-[72px] ${unfolding ? 'z-[101] bg-transparent!' : ''} ${entered ? 'in' : ''}`}
+			className={`hero flex min-h-[calc(100svh-72px)] flex-col items-center px-6 pt-7 pb-[clamp(28px,5svh,72px)] ${unfolding ? 'z-[101] bg-transparent!' : ''} ${entered ? 'in' : ''}`}
 		>
 			<SiteNav mark={couple.monogram.replace('&', ' & ')} hashtag={couple.hashtag} items={menu} />
 			<PlaythingSet items={PLAYTHINGS} />
