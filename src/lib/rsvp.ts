@@ -1,6 +1,12 @@
 import { rsvp } from '../content'
 import type { Guest } from './guests'
 
+/**
+ * Whether replies are only pretended to be sent. That is so on your own copy of the site ("npm run dev"),
+ * until rsvp.json says where replies go. The site guests visit never pretends.
+ */
+const PRETENDS = import.meta.env.DEV && !rsvp.endpoint && !rsvp.fallbackEmail
+
 export type Reply = {
 	email: string
 	side: string
@@ -95,14 +101,26 @@ function mailReply(fields: ReturnType<typeof toFields>): void {
 }
 
 /**
+ * Takes about as long as sending a reply would, but sends nothing. Shows what would have been sent in the browser's console.
+ */
+async function pretendToSend(fields: ReturnType<typeof toFields>): Promise<void> {
+	console.info('A pretend reply, nothing was sent:', fields)
+	await new Promise((done) => setTimeout(done, 900))
+}
+
+/**
  * Sends a reply the way rsvp.json says to: a form service, or the guest's email app.
  * @param reply The guest's answers.
  * @param guest Who is replying, as written on the guest list.
- * @returns "sent" when a service took it, "mailed" when an email draft was opened.
+ * @returns "sent" when a service took it, or was pretended to, "mailed" when an email draft was opened.
  * @throws With a message for the guest when it could not be sent.
  */
 export async function sendReply(reply: Reply, guest: Guest): Promise<'sent' | 'mailed'> {
 	const fields = toFields(reply, guest)
+	if (PRETENDS) {
+		await pretendToSend(fields)
+		return 'sent'
+	}
 	if (rsvp.endpoint) {
 		try {
 			await postReply(fields)

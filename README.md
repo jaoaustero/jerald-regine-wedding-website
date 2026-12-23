@@ -90,7 +90,7 @@ The form does not send anywhere until `rsvp.json` says where:
 - `endpoint`: a form service URL that accepts a JSON `POST` (Formspree, Getform and similar). Each reply is sent as `name` (as written in `guests.json`), `email`, `guestOf`, `attending`, `seats` (how many are coming), `seatsSaved` (the guest's seats in `guests.json`), `companions` (the other names) and `note`. Anything in `extraFields` is added to every reply, for services that need a key.
 - `fallbackEmail`: used when `endpoint` is empty. The guest's email app opens with the reply written out, addressed here.
 
-With both empty, the form tells the guest it is not connected yet.
+With both empty, the form tells the guest it is not connected yet. On your own copy (`npm run dev`) it pretends to send instead, so you can watch the card fly off and the ticket appear. Nothing leaves your computer, and the browser's console shows what would have been sent.
 
 Once `endpoint` has taken a reply, the card flies off and guests who are coming get a ticket. Guests who decline see `"thanksAnyway"` instead of `"thanks"`. With `fallbackEmail` the card stays where it is, as the guest still has to press send in their email app.
 
