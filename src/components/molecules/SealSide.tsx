@@ -11,6 +11,8 @@ type Props = {
 	couple: { first: string; second: string; monogram: string }
 	/** Handwritten line on the letter inside. */
 	note: string
+	/** Whether this side is up. Until then nothing on it can be reached. */
+	up: boolean
 	/** Loading progress from 0 to 100, which fills the seal's ring. */
 	pct: number
 	/** Points at the letter inside, which unfolds into the hero. */
@@ -43,9 +45,9 @@ function EnvelopeNote({ couple, note, letterRef }: Pick<Props, 'couple' | 'note'
  * classes the opening animation moves: the seal lifts, the flap opens, the letter rises and the
  * rest drops away.
  */
-export function SealSide({ couple, note, pct, letterRef, onOpen }: Props) {
+export function SealSide({ couple, note, up, pct, letterRef, onOpen }: Props) {
 	return (
-		<div className="side side-seal">
+		<div className="side side-seal" inert={!up}>
 			<div className="envp absolute inset-0 overflow-hidden rounded-md bg-[#E6DAC6] shadow-[0_30px_44px_-22px_rgba(47,58,51,.4)]">
 				<Lining box="0 0 300 200" d="M0 0 H300 V200 H0 Z" />
 			</div>

@@ -35,13 +35,16 @@ type Props = {
 export function Envelope({ couple, note, address, text, pct, settled, letterRef, onOpen }: Props) {
 	const envRef = useSettle<HTMLDivElement>(settled)
 	const { step } = address
+	const turned = step === 'turned'
 	const monogram = couple.monogram.replace('&', ' & ')
 	return (
-		<div ref={envRef} className="env relative aspect-[3/2]">
-			<Bouquet pct={pct} />
-			<div className={`sides absolute inset-0 ${step === 'turned' ? 'turned' : ''} ${step === 'stamped' ? 'stamped' : ''}`}>
+		<div ref={envRef} className={`env relative aspect-[3/2] ${turned ? 'turned' : ''}`}>
+			<div className="tucked-in absolute inset-0">
+				<Bouquet pct={pct} />
+			</div>
+			<div className={`sides absolute inset-0 ${step === 'stamped' ? 'stamped' : ''}`}>
 				<AddressSide address={address} text={text} monogram={monogram} />
-				<SealSide couple={couple} note={note} pct={pct} letterRef={letterRef} onOpen={onOpen} />
+				<SealSide couple={couple} note={note} up={turned} pct={pct} letterRef={letterRef} onOpen={onOpen} />
 			</div>
 			<StampCourier step={step} monogram={monogram} keep={text.keep} />
 			<Butterfly here={pct >= BUTTERFLY_AT} />

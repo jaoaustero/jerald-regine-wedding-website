@@ -291,7 +291,14 @@ html:has(.s-unfold) {
 }
 
 /* ---------- The front of the envelope ---------- */
-/* Its front and its back turn over together, each hidden while it faces away. */
+/* Its front and its back turn over together. Halfway, when both are edge-on and can't be seen, one
+   goes and the other comes. That is up to the opacity: with backface-visibility alone, browsers let
+   the seal show through the front, because it moves by itself. */
+.env {
+	--turn: 0.9s;
+	--turning: cubic-bezier(0.5, 0, 0.2, 1);
+	--halfway: calc(var(--turn) * 0.3875);
+}
 .side {
 	position: absolute;
 	inset: 0;
@@ -299,13 +306,27 @@ html:has(.s-unfold) {
 	-webkit-backface-visibility: hidden;
 	backface-visibility: hidden;
 	transform: perspective(1400px) rotateY(0deg);
-	transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+	transition:
+		transform var(--turn) var(--turning),
+		opacity 0s var(--halfway);
 }
-.sides:not(.turned) .side-seal {
+.env:not(.turned) .side-seal {
 	transform: perspective(1400px) rotateY(-180deg);
+	opacity: 0;
 }
-.sides.turned .side-address {
+.env.turned .side-address {
 	transform: perspective(1400px) rotateY(180deg);
+	opacity: 0;
+}
+/* The flowers behind it turn along. They are mirrored halfway, so that they come back as they were. */
+.tucked-in {
+	transition:
+		rotate var(--turn) var(--turning),
+		scale 0s var(--halfway);
+}
+.env.turned .tucked-in {
+	rotate: y 180deg;
+	scale: -1 1;
 }
 .stamp-place {
 	position: absolute;
