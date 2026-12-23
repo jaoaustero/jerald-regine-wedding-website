@@ -1,4 +1,12 @@
-import { entourage } from '../content'
+/** A role and the people who hold it, as written in entourage.json. */
+export type Group = {
+	role: string
+	names: string[]
+	/** The drawing above the role. */
+	drawing?: string
+	/** What else some of them are called, such as the best man, by their name. */
+	titles?: Record<string, string | undefined>
+}
 
 /** Drawings in which the people listed below them each have a flower. */
 export type PartyDrawing = 'jacket' | 'bouquet'
@@ -8,14 +16,4 @@ export type PartyDrawing = 'jacket' | 'bouquet'
  */
 export function isParty(drawing?: string): drawing is PartyDrawing {
 	return drawing === 'jacket' || drawing === 'bouquet'
-}
-
-/**
- * Finds what else a person is called, such as the groomsman who is also the best man.
- * @param role The role they are listed under here.
- * @returns Their other role in small letters, or nothing if they have only this one.
- */
-export function otherRole(name: string, role: string): string | undefined {
-	const groups = entourage.rows.flatMap((row) => row.groups)
-	return groups.find((group) => group.role !== role && group.names.includes(name))?.role.toLowerCase()
 }

@@ -1,4 +1,4 @@
-import { isParty } from '../../lib/entourage'
+import { isParty, type Group } from '../../lib/entourage'
 import { NameGroup } from './NameGroup'
 import { PartyGroup } from './PartyGroup'
 
@@ -12,7 +12,7 @@ const GRID = {
 type Props = {
 	/** 2 or 3 groups side by side. */
 	columns: number
-	groups: { role: string; names: string[]; drawing?: string }[]
+	groups: Group[]
 }
 
 /**
@@ -22,9 +22,9 @@ export function NameRow({ columns, groups }: Props) {
 	const grid = groups.some((group) => isParty(group.drawing)) ? GRID.party : columns === 3 ? GRID.three : GRID.two
 	return (
 		<dl className={`rise m-0 grid w-full gap-x-7 gap-y-[34px] text-center ${grid}`}>
-			{groups.map(({ role, names, drawing }, i) =>
+			{groups.map(({ role, names, drawing, titles }, i) =>
 				isParty(drawing) ? (
-					<PartyGroup key={i} role={role} names={names} drawing={drawing} index={i} />
+					<PartyGroup key={i} role={role} names={names} titles={titles} drawing={drawing} index={i} />
 				) : (
 					<NameGroup key={i} role={role} names={names} drawing={drawing} />
 				),

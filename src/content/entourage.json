@@ -21,14 +21,6 @@
       ]
     },
     {
-      "columns": 2,
-      "divider": false,
-      "groups": [
-        { "role": "Best man", "names": ["Jaycee Mariano"] },
-        { "role": "Maid of honor", "names": ["Honey Nabong"] }
-      ]
-    },
-    {
       "columns": 3,
       "divider": true,
       "groups": [
@@ -44,6 +36,7 @@
         {
           "role": "Groomsmen",
           "drawing": "jacket",
+          "titles": { "Jaycee Mariano": "best man" },
           "names": [
             "Rome Isaac Mendiola",
             "Romeo Neil Mendiola",
@@ -59,6 +52,7 @@
         {
           "role": "Bridesmaids",
           "drawing": "bouquet",
+          "titles": { "Honey Nabong": "maid of honor" },
           "names": [
             "Rochelle Sandoval",
             "Sophia Sandoval",

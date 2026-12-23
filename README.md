@@ -65,7 +65,7 @@ Photos are cropped to 4:5. Add `"focus": "50% 0%"` to a prenup photo to choose w
 
 Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draws a hand-drawn line under the row, and each group has a `role` and a list of `names`. Add or remove names and groups freely.
 
-`"drawing"` puts a small moving drawing above a group: `candle`, `veil`, `cord`, `rings`, `coins`, `bible`, `jacket` or `bouquet`. Leave it out for none. With `jacket` and `bouquet`, everyone in the group has a flower of their own, which stands out in the drawing when a guest points at their name. Someone who is also in another group, such as the maid of honor, gets that role written beside their name.
+`"drawing"` puts a small moving drawing above a group: `candle`, `veil`, `cord`, `rings`, `coins`, `bible`, `jacket` or `bouquet`. Leave it out for none. With `jacket` and `bouquet`, everyone in the group has a flower of their own, which stands out in the drawing when a guest points at their name. There, `"titles"` writes something beside a name, for example `"titles": { "Jane Doe": "maid of honor" }`. Spell the name as it is in `names`.
 
 ### What to wear
 
