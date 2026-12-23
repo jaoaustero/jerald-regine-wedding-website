@@ -40,6 +40,8 @@ The handwritten lines on the opening screen are under `"loader"` in `site.json`:
 
 The times guests read are written out separately: `"date"` and `"time"` under `"hero"`, `"date"` under `"calendar"` and `"footer"`, the two times in `location.json`, and `schedule.json`. If the wedding moves, change those too.
 
+In `schedule.json`, write times like `02:15 PM`. The view from the window follows them: the sun sets around 6 PM, and from 6:45 PM it is night, with fireworks.
+
 ### Photos
 
 Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then set the matching `"src"` in the JSON, for example `"src": "/photos/01.jpg"`. An empty `"src"` shows a tinted placeholder. The opening envelope waits until every listed picture has loaded, so list small web copies rather than camera originals. The prenup copies in `public/photos/prenup/web/` were made with:

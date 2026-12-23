@@ -13,6 +13,12 @@ export function scrollToSection(id: string): void {
 	window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
 }
 
+/** Where the top of an element must be for the way through it to begin, as a share of the screen's height. */
+const BEGIN = 0.5
+
+/** How far the next sheet slides up over an element's sheet before the way through ends, in px. */
+const OVERLAP = 120
+
 /**
  * Finds the top of the sheet that slides up over the one an element is on.
  * @returns Its distance from the top of the screen, or Infinity on the last sheet.
@@ -32,6 +38,22 @@ export function shareShowing(element: Element): number {
 	const { top, bottom, height } = element.getBoundingClientRect()
 	const end = Math.min(bottom, window.innerHeight, nextSheetTop(element))
 	return Math.max(0, end - Math.max(top, 0)) / height
+}
+
+/**
+ * Works out how far the page has scrolled through an element. That begins when its top is halfway
+ * up the screen, and ends soon after its sheet comes to rest and the next one starts to cover it.
+ * @returns From 0 to 1.
+ */
+export function scrolledThrough(element: Element): number {
+	const sheet = element.closest<HTMLElement>('[data-sheet]')
+	if (!sheet) return 0
+	const { top } = element.getBoundingClientRect()
+	const paper = sheet.getBoundingClientRect()
+	const begin = window.innerHeight * BEGIN
+	const rest = Math.min(0, window.innerHeight - paper.height) + top - paper.top
+	const covered = Math.max(0, paper.bottom - nextSheetTop(element))
+	return Math.max(0, Math.min((begin - top + covered) / (begin - rest + OVERLAP), 1))
 }
 
 /**

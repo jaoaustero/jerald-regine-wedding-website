@@ -1254,6 +1254,96 @@ html:has(.s-unfold) {
 	}
 }
 
+/* ---------- The day goes by ---------- */
+/* What changes with the time outside the window, and on the list beside it. */
+.dusk {
+	transition: opacity 1.4s ease;
+}
+.lamps {
+	transition: fill 1s ease;
+}
+.orb {
+	transition: transform 1.4s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.vine {
+	transition: clip-path 1.1s ease;
+}
+.opening {
+	transition: 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+	transition-property: scale, rotate;
+}
+.cloud {
+	animation: cloud 16s ease-in-out infinite alternate;
+}
+@keyframes cloud {
+	to {
+		transform: translateX(34px);
+	}
+}
+.twinkle {
+	animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+	to {
+		opacity: 0.3;
+	}
+}
+.sparkler {
+	animation: sparkler 0.5s linear infinite;
+}
+@keyframes sparkler {
+	50% {
+		transform: scale(0.72) rotate(18deg);
+	}
+}
+
+/* Each firework climbs, bursts, then fades as its sparks fall. Fireworks.tsx sets --at. */
+.fireworks:not(.lit) * {
+	animation-play-state: paused;
+}
+.rocket {
+	opacity: 0;
+	animation: rocket 6.6s ease-out var(--at) infinite backwards;
+}
+@keyframes rocket {
+	0% {
+		opacity: 0;
+		transform: translateY(260px) scaleY(1.6);
+	}
+	3%,
+	14% {
+		opacity: 1;
+	}
+	16%,
+	100% {
+		opacity: 0;
+		transform: none;
+	}
+}
+.burst {
+	animation: burst 6.6s cubic-bezier(0.1, 0.7, 0.3, 1) var(--at) infinite backwards;
+}
+@keyframes burst {
+	0%,
+	15% {
+		opacity: 0;
+		transform: scale(0.05);
+	}
+	17% {
+		opacity: 1;
+	}
+	34% {
+		opacity: 1;
+		transform: none;
+		animation-timing-function: ease-in;
+	}
+	58%,
+	100% {
+		opacity: 0;
+		transform: translateY(14px) scale(1.06);
+	}
+}
+
 /* ---------- Pointing hand ---------- */
 /* It steps aside while a guest is on one of the things it points at. */
 .nudge {

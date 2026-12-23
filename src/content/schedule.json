@@ -1,6 +1,7 @@
 {
   "kicker": "how the day will go",
   "title": "Schedule",
+  "windowLabel": "A window with a view of the church, as it looks at",
   "events": [
     { "time": "01:30 PM", "title": "Guests arrive" },
     { "time": "02:15 PM", "title": "The ceremony" },
