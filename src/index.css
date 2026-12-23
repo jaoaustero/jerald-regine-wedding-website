@@ -448,6 +448,57 @@ html:has(.s-unfold) {
 	}
 }
 
+/* ---------- The flowerbed at the end ---------- */
+/* Each flower grows once: the stalk draws itself, the leaves pop out, then the flower opens.
+   Flowerbed sets --wait. */
+.sprout .stem-stalk {
+	animation: stalk-up 1.1s ease-out var(--wait) backwards;
+}
+@keyframes stalk-up {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+.sprout .stem-leaf {
+	animation: leaf-out 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--wait) + 0.55s) backwards;
+}
+@keyframes leaf-out {
+	from {
+		transform: scale(0);
+	}
+}
+.sprout .stem-bloom {
+	animation: bloom-open 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--wait) + 0.9s) backwards;
+}
+@keyframes bloom-open {
+	from {
+		transform: scale(0) rotate(-80deg);
+	}
+}
+/* The butterfly's round, in shares of the bed's width. */
+.roam {
+	transform: translate(14cqw, 50px) rotate(16deg);
+	animation: roam 17s ease-in-out infinite;
+}
+@keyframes roam {
+	0%,
+	100% {
+		transform: translate(14cqw, 50px) rotate(16deg);
+	}
+	20% {
+		transform: translate(33cqw, -30px) rotate(38deg);
+	}
+	40% {
+		transform: translate(55cqw, 40px) rotate(8deg);
+	}
+	60% {
+		transform: translate(82cqw, -50px) rotate(30deg);
+	}
+	80% {
+		transform: translate(48cqw, -10px) rotate(-24deg);
+	}
+}
+
 /* ---------- The letter unfolds into the hero ---------- */
 /* Once the paper covers the screen the opening screen melts away, leaving the hero, which looks the same. */
 .s-unfold {

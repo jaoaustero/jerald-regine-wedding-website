@@ -46,6 +46,12 @@
   ],
   "footer": {
     "date": "8th of September, 2027",
-    "replay": "open the envelope again"
+    "replay": "open the envelope again",
+    "garden": {
+      "none": "press the grass to plant a flower",
+      "one": "the flower you planted is in bloom",
+      "many": "the {count} flowers you planted are in bloom",
+      "plant": "Plant a flower here"
+    }
   }
 }

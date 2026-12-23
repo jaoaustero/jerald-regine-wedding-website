@@ -1,5 +1,6 @@
 import { DragonflyCursor } from './components/molecules/DragonflyCursor'
 import { TouchDragonfly } from './components/molecules/TouchDragonfly'
+import { FlowerbedProvider } from './context/Flowerbed'
 import { PlaythingsProvider } from './context/Playthings'
 import { HomePage } from './pages/HomePage'
 
@@ -10,9 +11,11 @@ import { HomePage } from './pages/HomePage'
 export default function App() {
 	return (
 		<PlaythingsProvider>
-			<HomePage />
-			<DragonflyCursor />
-			<TouchDragonfly />
+			<FlowerbedProvider>
+				<HomePage />
+				<DragonflyCursor />
+				<TouchDragonfly />
+			</FlowerbedProvider>
 		</PlaythingsProvider>
 	)
 }

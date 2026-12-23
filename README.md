@@ -32,7 +32,7 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `rsvp.json`      | Reply deadline, where replies are sent, the thank-you and the ticket                                          |
 | `guests.json`    | Invited guests and how many seats each may reserve                                                            |
 
-The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait.
+The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait. Those flowers bloom again at the end of the page, under the words in `"garden"`, where `{count}` becomes how many there are.
 
 ### Date and time
 
