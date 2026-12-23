@@ -1167,11 +1167,11 @@ html:has(.s-unfold) {
 	transform: rotate(var(--folded));
 	transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.5, 1);
 }
-.dragonfly[data-flying] .dragonfly-wing {
+[data-flying] .dragonfly-wing {
 	transform: rotate(var(--spread));
 	transition-duration: 0.18s;
 }
-.dragonfly[data-flying] .dragonfly-beat {
+[data-flying] .dragonfly-beat {
 	animation: dragonfly-beat 0.075s ease-in-out infinite alternate;
 }
 @keyframes dragonfly-beat {
@@ -1204,6 +1204,84 @@ html:has(.s-unfold) {
 }
 .dragonfly[data-down] .dragonfly-ring {
 	scale: 0.78;
+}
+
+/* ---------- The dragonfly on touch screens ---------- */
+/* It sits inside the heading it has landed on, so it scrolls along with it. useHop says where it
+   came from (--from-x, --from-y) and marks it: [data-flying] on the way there, [data-left] when
+   it faces left. */
+.hopper {
+	position: absolute;
+	top: 2px;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+/* On the way there its heading comes to the front, so it flies over whatever lies between. */
+:has(> * > [data-perch] > .hopper[data-flying]) {
+	z-index: 20;
+}
+.hopper[data-flying] .hopper-hop {
+	animation: hop-over 1.6s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.hopper[data-flying] .hopper-arc {
+	animation: hop-arc 1.6s ease-in-out;
+}
+@keyframes hop-over {
+	from {
+		translate: var(--from-x) var(--from-y);
+	}
+}
+@keyframes hop-arc {
+	30% {
+		transform: translateY(-74px) rotate(calc(var(--lean) * -14deg));
+	}
+	62% {
+		transform: translateY(-46px) rotate(calc(var(--lean) * 10deg));
+	}
+	88% {
+		transform: translateY(-9px) rotate(calc(var(--lean) * 5deg));
+	}
+}
+.hopper-turn {
+	transform: perspective(300px) rotateY(0deg);
+	transition: transform 0.45s cubic-bezier(0.45, 0, 0.25, 1.2);
+}
+.hopper[data-left] .hopper-turn {
+	transform: perspective(300px) rotateY(180deg);
+}
+/* Its feet are 30.5 of 46 across the drawing and 30 of 36 down. */
+.hopper-art {
+	position: absolute;
+	width: 62px;
+	translate: -66.3% -83%;
+	transform-origin: 66.3% 83%;
+	overflow: visible;
+}
+/* Three sparkles fall along the way. --left is how much of the way was still to go. */
+.hopper-spark {
+	position: absolute;
+	width: 15px;
+	translate: calc(var(--from-x) * var(--left)) calc(var(--from-y) * var(--left) + var(--lift));
+	overflow: visible;
+	opacity: 0;
+}
+.hopper[data-flying] .hopper-spark {
+	animation: hop-spark 1s ease-out var(--at);
+}
+@keyframes hop-spark {
+	from {
+		opacity: 0;
+		transform: scale(0);
+	}
+	25% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(22px) rotate(120deg) scale(0.3);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
