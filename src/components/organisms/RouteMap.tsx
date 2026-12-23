@@ -1,3 +1,4 @@
+import { useInView } from '../../hooks/useInView'
 import { useNudge } from '../../hooks/useNudge'
 import { TAPE_COLORS } from '../../lib/palette'
 import { ChurchDrawing } from '../atoms/illustrations/ChurchDrawing'
@@ -21,6 +22,8 @@ type Props = {
 	reception: Place
 	travelTime: string
 	travelNote: string
+	/** The words on the side of the jeepney. */
+	sign: string
 	/** Small handwritten note in the corner. */
 	mapNote: string
 	/** Label on the pointing hand, for mouse and touch guests. */
@@ -29,17 +32,22 @@ type Props = {
 
 /**
  * A hand-drawn map taped to the page, with the route from the church (A) to the reception (B).
+ * While it is on screen the bells ring and the newlyweds drive from one to the other.
  */
-export function RouteMap({ church, reception, travelTime, travelNote, mapNote, nudgeText }: Props) {
+export function RouteMap({ church, reception, travelTime, travelNote, sign, mapNote, nudgeText }: Props) {
 	const nudge = useNudge(TOUR)
+	const [mapRef, inView] = useInView<HTMLElement>()
 	return (
-		<figure className="rise relative m-0 w-full max-w-[980px] -rotate-[.6deg] bg-card p-[clamp(8px,1.4vw,16px)] shadow-[0_24px_44px_-28px_rgba(47,58,51,.55)]">
+		<figure
+			ref={mapRef}
+			className={`stage rise relative m-0 w-full max-w-[980px] -rotate-[.6deg] bg-card p-[clamp(8px,1.4vw,16px)] shadow-[0_24px_44px_-28px_rgba(47,58,51,.55)] ${inView ? 'on' : ''}`}
+		>
 			<Tape width={120} color={TAPE_COLORS[1]} rotate={-5} style={{ left: '6%', marginLeft: 0 }} />
 			<Tape width={120} color={TAPE_COLORS[2]} rotate={4} style={{ left: 'auto', right: '6%', marginLeft: 0 }} />
 			<div ref={nudge.ref} className="nudge-area relative aspect-[1000/520]">
 				<svg aria-hidden="true" viewBox="0 0 1000 520" className="absolute inset-0 block size-full">
 					<MapScenery />
-					<MapRoute time={travelTime} note={travelNote} />
+					<MapRoute time={travelTime} note={travelNote} sign={sign} />
 					<Compass />
 				</svg>
 				<MapSpot

@@ -5,6 +5,7 @@
   "nudge": { "mouse": "hover me for a peek!", "touch": "tap for the map!" },
   "travelTime": "30–40 mins",
   "travelNote": "by car, give or take",
+  "jeepneySign": "just married",
   "mapNote": "a little map, not to scale",
   "mapLink": "Open in Google Maps",
   "church": {

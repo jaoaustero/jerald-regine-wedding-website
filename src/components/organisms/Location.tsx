@@ -20,6 +20,7 @@ export function Location() {
 				reception={reception}
 				travelTime={location.travelTime}
 				travelNote={location.travelNote}
+				sign={location.jeepneySign}
 				mapNote={location.mapNote}
 				nudgeText={location.nudge}
 			/>
