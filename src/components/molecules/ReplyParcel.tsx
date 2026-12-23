@@ -21,14 +21,7 @@ type Props = {
 export function ReplyParcel({ flight, monogram, children }: Props) {
 	const flying = flight.stage === 'flying'
 	return (
-		<div
-			ref={flight.cardRef}
-			tabIndex={-1}
-			hidden={flight.stage === 'gone'}
-			inert={flying}
-			style={flight.sizes}
-			className={`w-full max-w-[620px] outline-none ${flying ? 'parcel' : ''}`}
-		>
+		<div ref={flight.cardRef} tabIndex={-1} inert={flying} style={flight.sizes} className={`w-full max-w-[620px] outline-none ${flying ? 'parcel' : ''}`}>
 			{flying && (
 				<div aria-hidden="true" className="mail">
 					<div className="absolute inset-0 overflow-hidden rounded-md bg-[#E6DAC6] shadow-[0_26px_40px_-22px_rgba(47,58,51,.45)]">

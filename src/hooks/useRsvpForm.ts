@@ -53,7 +53,7 @@ export function useRsvpForm(guest: Guest, onSent: (reply: Reply) => void) {
 		}
 	}
 
-	/** Reopens the form so the guest can change their reply. */
+	/** Goes back to the form, for a reply that is still waiting in the guest's email app. */
 	const edit = () => setStatus('idle')
 
 	return { reply, guest, complete, status, error, set, setSeats, setCompanion, submit, edit }

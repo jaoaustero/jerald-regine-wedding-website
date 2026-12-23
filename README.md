@@ -92,7 +92,9 @@ The form does not send anywhere until `rsvp.json` says where:
 
 With both empty, the form tells the guest it is not connected yet. On your own copy (`npm run dev`) it pretends to send instead, so you can watch the card fly off and the ticket appear. Nothing leaves your computer, and the browser's console shows what would have been sent.
 
-Once `endpoint` has taken a reply, the card flies off and guests who are coming get a ticket. Guests who decline see `"thanksAnyway"` instead of `"thanks"`. With `fallbackEmail` the card stays where it is, as the guest still has to press send in their email app.
+Once `endpoint` has taken a reply, the card flies off and guests who are coming get a ticket. Guests who decline see `"thanksAnyway"` instead of `"thanks"`.
+
+A reply can't be changed once it is sent. A guest who reloads the page can send a new one, so if a name comes in twice, go by the later reply. With `fallbackEmail` the card stays where it is, as the guest still has to press send in their email app, and they can go back to their reply.
 
 "Add to my calendar" links to Google Calendar and to `wedding.ics`, a file for Apple Calendar and Outlook. Vite makes that file from the content files, so there is nothing to update by hand.
 

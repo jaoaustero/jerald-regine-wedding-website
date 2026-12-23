@@ -15,12 +15,15 @@ import { RsvpReply } from './RsvpReply'
 export function ReplyDesk() {
 	const { guest } = useGuestLookup()
 	const flight = useReplyFlight()
+	const { reply, stage } = flight
 	return (
 		<>
-			<ReplyParcel flight={flight} monogram={site.couple.monogram}>
-				<RsvpCard>{guest ? <RsvpReply guest={guest} onSent={flight.launch} /> : <RsvpLookup />}</RsvpCard>
-			</ReplyParcel>
-			{flight.stage === 'gone' && guest && flight.reply && <ReplySent ref={flight.thanksRef} guest={guest} reply={flight.reply} onEdit={flight.reopen} />}
+			{stage !== 'gone' && (
+				<ReplyParcel flight={flight} monogram={site.couple.monogram}>
+					<RsvpCard>{guest ? <RsvpReply guest={guest} onSent={flight.launch} /> : <RsvpLookup />}</RsvpCard>
+				</ReplyParcel>
+			)}
+			{stage === 'gone' && guest && reply && <ReplySent ref={flight.thanksRef} guest={guest} reply={reply} />}
 		</>
 	)
 }

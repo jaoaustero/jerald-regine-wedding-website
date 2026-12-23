@@ -2,6 +2,7 @@ import { site } from '../../content'
 import { useRsvpForm } from '../../hooks/useRsvpForm'
 import type { Guest } from '../../lib/guests'
 import type { Reply } from '../../lib/rsvp'
+import { Button } from '../atoms/Button'
 import { GuestGreeting } from '../molecules/GuestGreeting'
 import { RsvpForm } from './RsvpForm'
 import { RsvpThanks } from './RsvpThanks'
@@ -22,7 +23,14 @@ type Props = {
  */
 export function RsvpReply({ guest, onSent }: Props) {
 	const form = useRsvpForm(guest, onSent)
-	if (form.status === 'mailed') return <RsvpThanks {...MAILED} coming={form.reply.answer === 'yes'} onEdit={form.edit} />
+	if (form.status === 'mailed')
+		return (
+			<RsvpThanks {...MAILED} coming={form.reply.answer === 'yes'}>
+				<Button variant="text" onClick={form.edit}>
+					Back to my reply
+				</Button>
+			</RsvpThanks>
+		)
 	return (
 		<>
 			<GuestGreeting guest={guest} />
