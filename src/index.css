@@ -1657,6 +1657,68 @@ html:has(.s-unfold) {
 	animation: drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* ---------- Music ---------- */
+/* The button stays in the corner of the window. The top bar makes room for it there, unless the window is wide enough for both. */
+body:has(.music) .top-bar {
+	padding-right: clamp(0px, 616px - 50%, 56px);
+}
+/* An open photo has its own button there. */
+body:has(dialog[open]) .music {
+	visibility: hidden;
+}
+.music-icon {
+	transform-origin: 50% 60%;
+	animation: note-sway 1.7s ease-in-out infinite alternate paused;
+}
+.music.on .music-icon {
+	animation-play-state: running;
+}
+@keyframes note-sway {
+	from {
+		transform: rotate(-5deg);
+	}
+	to {
+		transform: rotate(7deg);
+	}
+}
+.music-notes {
+	opacity: 0.5;
+	transition: opacity 0.3s;
+}
+.music.on .music-notes {
+	opacity: 1;
+}
+/* The strike is drawn when the music stops and undrawn when it starts. Its round end would stay behind as a dot, so it also fades. */
+.music-strike {
+	stroke-dasharray: 1;
+	transition:
+		stroke-dashoffset 0.35s ease-in-out,
+		opacity 0.1s;
+}
+.music.on .music-strike {
+	stroke-dashoffset: 1;
+	opacity: 0;
+	transition-delay: 0s, 0.25s;
+}
+.flying-note {
+	opacity: 0;
+	animation: note-off 2.2s cubic-bezier(0.2, 0.6, 0.4, 1);
+}
+@keyframes note-off {
+	from {
+		opacity: 0;
+		transform: scale(0.4);
+	}
+	25%,
+	55% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translate(var(--x), var(--y)) rotate(var(--turn));
+	}
+}
+
 /* ---------- Little objects that fall off the page ---------- */
 .obj {
 	transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);

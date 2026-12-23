@@ -22,7 +22,7 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 
 | File             | What it holds                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| `site.json`      | Names, monogram, hero wording, date, venue, when the wedding starts and ends, the letter, menu labels, footer |
+| `site.json`      | Names, monogram, hero wording, date, venue, when the wedding starts and ends, the music, letter, menu, footer |
 | `photos.json`    | Prenup photos, captions and the notes on the back                                                             |
 | `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time                                 |
 | `schedule.json`  | Time and title of each part of the day                                                                        |
@@ -39,6 +39,18 @@ Guests write their name on the envelope, and the site looks it up in `guests.jso
 The words for this are under `"loader"` in `site.json`, those about the name under `"address"`. In `"found"`, `{seats}` becomes "a seat" or "4 seats". `"postmark"` is the text around the postmark.
 
 The handwritten lines below the envelope are there too: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait. Those flowers bloom again at the end of the page, under the words in `"garden"`, where `{count}` becomes how many there are.
+
+### Music
+
+`"music"` in `site.json` names the song and how loud it plays, from 0 to 1. It starts on the opening screen and goes on through the whole site. Most browsers keep a page silent until the guest presses, taps or types something; there, the music starts with that. It rests while the site is out of sight.
+
+The round button at the top right mutes it and brings it back, and guests who muted it find it muted on their next visit. Without a `"src"` there is no music and no button.
+
+Songs are in `public/audio/`, with a small, soft copy for the site in `public/audio/web/`. The copy has to be soft by itself, as iPhones ignore `"volume"`. Ours also fades in and leaves out the silence at the end of the video it came from. With [ffmpeg](https://ffmpeg.org), this makes a soft copy of another song:
+
+```sh
+ffmpeg -i song.mp3 -vn -af loudnorm=I=-18 -ar 44100 -c:a aac -b:a 96k -movflags +faststart web/song.m4a
+```
 
 ### Logo
 

@@ -22,7 +22,7 @@ export function SiteNav({ mark, hashtag, items }: Props) {
 	const close = useCallback(() => setOpen(false), [])
 	const ref = useDismiss<HTMLDivElement>(open, close)
 	return (
-		<nav aria-label="Sections" className="relative z-40 flex w-full max-w-[1120px] items-center justify-between gap-3">
+		<nav aria-label="Sections" className="top-bar relative z-40 flex w-full max-w-[1120px] items-center justify-between gap-3">
 			<SectionLink target="top" className="reveal py-1 no-underline">
 				<Monogram className="block h-12 w-auto" />
 				<span className="sr-only">{mark}</span>
