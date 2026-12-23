@@ -9,23 +9,27 @@ const HAND = '500 28px "Caveat Variable"'
 type Props = {
 	/** Handwritten lines that take turns while the site loads. */
 	waiting: string[]
-	/** Handwritten line for when the site has loaded and the envelope opens. */
+	/** Handwritten line asking the guest to press the seal, once the site has loaded. */
+	ready: string
+	/** Handwritten line for when the envelope opens. */
 	caption: string
 	/** Loading progress from 0 to 100. */
 	pct: number
+	/** Whether the envelope has started opening. */
+	opening: boolean
 }
 
 /**
  * The words under the envelope: a handwritten line that is rewritten every few
  * seconds, and how far the loading has got. The lines share one spot.
  */
-export function LoaderCaption({ waiting, caption, pct }: Props) {
+export function LoaderCaption({ waiting, ready, caption, pct, opening }: Props) {
 	const turn = useTurns(waiting.length, LINE_EVERY, pct < 100)
 	const penReady = useFontReady(HAND)
-	const current = pct < 100 ? turn : waiting.length
+	const current = pct < 100 ? turn : waiting.length + (opening ? 1 : 0)
 	return (
 		<div className="ldt grid justify-items-center gap-1 px-5 text-center">
-			{[...waiting, caption].map((line, i) => (
+			{[...waiting, ready, caption].map((line, i) => (
 				<p
 					key={i}
 					aria-hidden={i !== current}

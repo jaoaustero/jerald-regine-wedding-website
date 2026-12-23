@@ -21,7 +21,15 @@ export function HomePage() {
 	const intro = useIntro(preloadList)
 	const paper = usePaperReveal(intro.stage)
 	const loader = intro.stage !== 'done' && (
-		<Loader stage={intro.stage} pct={intro.pct} couple={site.couple} text={site.loader} letterRef={paper.letterRef} foldsRef={paper.foldsRef} />
+		<Loader
+			stage={intro.stage}
+			pct={intro.pct}
+			couple={site.couple}
+			text={site.loader}
+			letterRef={paper.letterRef}
+			foldsRef={paper.foldsRef}
+			onOpen={intro.open}
+		/>
 	)
 	return (
 		<InvitationTemplate

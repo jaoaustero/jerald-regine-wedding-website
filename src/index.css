@@ -1128,3 +1128,23 @@ html:has(.s-unfold) {
 .step-in {
 	animation: up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* ---------- Seal, waiting to be pressed ---------- */
+/* Once the site has loaded, the seal pulses with a soft glow until the guest presses it. */
+.seal-ready {
+	animation: beckon 1.6s ease-in-out infinite;
+}
+.seal-ready:hover {
+	animation-play-state: paused;
+	scale: 1.08;
+}
+.seal-ready:focus-visible {
+	outline: 2px solid var(--color-rose);
+	outline-offset: 6px;
+}
+@keyframes beckon {
+	50% {
+		scale: 1.1;
+		filter: drop-shadow(0 0 10px rgb(180 83 107 / 0.55));
+	}
+}

@@ -11,6 +11,7 @@
   "loader": {
     "note": "you're invited",
     "waiting": ["picking flowers for you…", "writing your name on the envelope…", "warming the wax for the seal…"],
+    "ready": "your invitation is here, press the seal to open it",
     "caption": "sealed with love, opening your invitation",
     "nudge": { "mouse": "click anywhere to plant a flower", "touch": "tap anywhere to plant a flower" }
   },

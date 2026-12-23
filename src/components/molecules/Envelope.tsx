@@ -23,6 +23,8 @@ type Props = {
 	settled: boolean
 	/** Points at the letter inside, which unfolds into the hero. */
 	letterRef: Ref<HTMLDivElement>
+	/** Opens the envelope; given once loading has finished, so the seal can be pressed. */
+	onOpen?: () => void
 }
 
 /**
@@ -49,7 +51,7 @@ function EnvelopeNote({ couple, note, letterRef }: Pick<Props, 'couple' | 'note'
  * parts carry the classes the opening animation moves: the seal lifts, the flap
  * opens, the letter rises, the envelope and its flowers drop away.
  */
-export function Envelope({ couple, note, pct, settled, letterRef }: Props) {
+export function Envelope({ couple, note, pct, settled, letterRef, onOpen }: Props) {
 	const envRef = useSettle<HTMLDivElement>(settled)
 	return (
 		<div ref={envRef} className="env relative aspect-[3/2]" style={{ perspective: 1400 }}>
@@ -60,7 +62,7 @@ export function Envelope({ couple, note, pct, settled, letterRef }: Props) {
 			<EnvelopeNote couple={couple} note={note} letterRef={letterRef} />
 			<EnvelopePocket />
 			<EnvelopeFlap />
-			<WaxSeal monogram={couple.monogram} pct={pct} label={`${couple.first} and ${couple.second} monogram`} />
+			<WaxSeal monogram={couple.monogram} pct={pct} label={`Open the invitation from ${couple.first} and ${couple.second}`} onOpen={onOpen} />
 			<SealSparkles />
 			<Butterfly here={pct >= BUTTERFLY_AT} />
 		</div>
