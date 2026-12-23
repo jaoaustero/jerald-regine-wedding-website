@@ -1,8 +1,9 @@
-import type { Address } from '../../hooks/useAddress'
+import { COUNT_FROM, type Address } from '../../hooks/useAddress'
 import { useFontReady } from '../../hooks/useFontReady'
 import { postmarkDate } from '../../lib/calendar'
 import { DatedPostmark } from '../atoms/illustrations/DatedPostmark'
 import { PostageStamp } from '../atoms/illustrations/PostageStamp'
+import { TurnCountdown } from '../atoms/TurnCountdown'
 import { NameLine, type NameLineText } from './NameLine'
 
 /** The form the name belongs to. Its button is under the envelope. */
@@ -22,7 +23,8 @@ type Props = {
 
 /**
  * The front of the envelope: who it is from, a line for the guest's name, and room for a stamp,
- * which goes on and gets its postmark once the name is found on the guest list.
+ * which goes on and gets its postmark once the name is found on the guest list. It then counts down
+ * to the moment it turns over.
  */
 export function AddressSide({ address, text, monogram }: Props) {
 	const { step, lookup } = address
@@ -47,6 +49,7 @@ export function AddressSide({ address, text, monogram }: Props) {
 			)}
 			{stamped && <DatedPostmark place={text.postmark} date={postmarkDate()} className="postmark absolute top-[11.5%] right-[14.2%] w-[37.7%]" />}
 			<NameLine address={address} text={text} />
+			{stamped && <TurnCountdown from={COUNT_FROM} className="countdown absolute right-[7.6%] bottom-[6.5%]" />}
 		</form>
 	)
 }

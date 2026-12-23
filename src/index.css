@@ -372,7 +372,7 @@ html:has(.s-unfold) {
 	animation: write 0.9s ease-in-out;
 }
 .hand-in-late {
-	animation: write 0.8s ease-in-out 0.9s backwards;
+	animation: write 0.8s ease-in-out 0.7s backwards;
 }
 /* The postmark comes down on the stamp once the dragonfly has let go of it, and the envelope feels it. */
 .postmark {
@@ -395,6 +395,51 @@ html:has(.s-unfold) {
 @keyframes thump {
 	40% {
 		transform: translateY(7px) rotate(0.6deg);
+	}
+}
+
+/* A number a second, while the arrow around them is drawn. The last one stays until the envelope has turned. */
+.countdown {
+	width: max(min(38px, var(--env-w) * 0.16), var(--env-w) * 0.108);
+	animation: fadein 0.3s backwards;
+}
+.count-arrow {
+	stroke-dasharray: 1;
+	animation: count-arrow linear backwards;
+}
+@keyframes count-arrow {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+.count-tip {
+	animation: fadein 0.2s backwards;
+}
+.count-number {
+	font-family: var(--font-hand);
+	font-weight: 600;
+	fill: var(--color-rose-deep);
+	stroke: none;
+	opacity: 0;
+	transform-origin: 30px 30px;
+	animation: count-number 1s backwards;
+}
+.count-number:last-child {
+	opacity: 1;
+}
+@keyframes count-number {
+	from {
+		opacity: 0;
+		transform: scale(0.3) rotate(-14deg);
+	}
+	16% {
+		opacity: 1;
+		transform: scale(1.18) rotate(3deg);
+	}
+	30%,
+	to {
+		opacity: 1;
+		transform: none;
 	}
 }
 

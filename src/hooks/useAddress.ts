@@ -5,12 +5,16 @@ import { useGuestLookup } from '../context/GuestLookup'
 /**
  * What is happening to the envelope. The guest writes their name on it ("write") and we look it up
  * ("look"). If it is on the list the dragonfly brings the stamp ("bring") and the envelope says they
- * are invited ("stamped"); if not, they can try again ("lost"). It ends with its seal up ("turned").
+ * are invited, while it counts down ("stamped"); if not, they can try again ("lost"). It ends with
+ * its seal up ("turned").
  */
 export type AddressStep = 'write' | 'look' | 'bring' | 'stamped' | 'lost' | 'turned'
 
+/** How many seconds are counted down before the envelope of a guest we found turns over. */
+export const COUNT_FROM = 3
+
 /** The steps that go on by themselves, and after how long, in ms. "bring" is as long as the flight in index.css. */
-const LASTS: Partial<Record<AddressStep, number>> = { look: 1100, bring: 1150, stamped: 4800 }
+const LASTS: Partial<Record<AddressStep, number>> = { look: 1100, bring: 1150, stamped: COUNT_FROM * 1000 }
 
 /**
  * Names the step that follows one that goes on by itself.

@@ -34,7 +34,7 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 
 ### The opening screen
 
-Guests write their name on the envelope, and the site looks it up in `guests.json`. When the name is there, a stamp and a postmark land on the envelope, it says how many seats are saved, and the RSVP further down already greets them by name. When it is not, the page never says they are not invited, only that it can't find the name yet; they can try again or just look around. Guests may also open the envelope without a name.
+Guests write their name on the envelope, and the site looks it up in `guests.json`. When the name is there, a stamp and a postmark land on the envelope and it says how many seats are saved. It counts down three seconds (`COUNT_FROM` in `src/hooks/useAddress.ts`), then turns over to its seal. The RSVP further down already greets them by name. When it is not, the page never says they are not invited, only that it can't find the name yet; they can try again or just look around. Guests may also open the envelope without a name.
 
 The words for this are under `"loader"` in `site.json`, those about the name under `"address"`. In `"found"`, `{seats}` becomes "a seat" or "4 seats". `"postmark"` is the text around the postmark.
 
