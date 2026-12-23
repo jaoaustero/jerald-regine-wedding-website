@@ -26,7 +26,7 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `photos.json`    | Prenup photos, captions and the notes on the back                                                             |
 | `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time                                 |
 | `schedule.json`  | Time and title of each part of the day                                                                        |
-| `entourage.json` | The couple's full names and every entourage group                                                             |
+| `entourage.json` | The couple's full names, every entourage group and the drawing above it                                       |
 | `attire.json`    | Colour palette, outfit photos and dress notes                                                                 |
 | `gifts.json`     | Gift guide wording and optional bank or e-wallet details                                                      |
 | `rsvp.json`      | Reply deadline, where replies are sent, the thank-you and the ticket                                          |
@@ -64,6 +64,8 @@ Photos are cropped to 4:5. Add `"focus": "50% 0%"` to a prenup photo to choose w
 ### Entourage
 
 Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draws a hand-drawn line under the row, and each group has a `role` and a list of `names`. Add or remove names and groups freely.
+
+`"drawing"` puts a small moving drawing above a group: `candle`, `veil`, `cord`, `rings`, `coins`, `bible`, `jacket` or `bouquet`. Leave it out for none. With `jacket` and `bouquet`, everyone in the group has a flower of their own, which stands out in the drawing when a guest points at their name. Someone who is also in another group, such as the maid of honor, gets that role written beside their name.
 
 ### Guest list
 

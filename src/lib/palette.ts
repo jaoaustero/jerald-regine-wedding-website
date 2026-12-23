@@ -7,6 +7,9 @@ export const TINTS = ['#F6DDE3', '#E4DAF2', '#FBEFC9', '#DCEADB', '#FBE3D2']
 /** Petal colours for the small flowers. */
 export const PETALS = ['#F2B8C6', '#D9C9EE', '#F6DE9C', '#BFD8BC', '#F7CDB0']
 
+/** Colours for flowers among green leaves. */
+export const POSY = ['#F2B8C6', '#D9C9EE', '#F6DE9C', '#FFFEFB', '#F7CDB0']
+
 /** Background colour of each kind of paper sheet. */
 export const TONES = {
 	paper: '#FCFAF6',
