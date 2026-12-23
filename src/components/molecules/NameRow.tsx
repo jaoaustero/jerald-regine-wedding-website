@@ -26,7 +26,7 @@ export function NameRow({ columns, groups }: Props) {
 				isParty(drawing) ? (
 					<PartyGroup key={i} role={role} names={names} titles={titles} drawing={drawing} index={i} />
 				) : (
-					<NameGroup key={i} role={role} names={names} drawing={drawing} />
+					<NameGroup key={i} role={role} names={names} drawing={drawing} index={i} />
 				),
 			)}
 		</dl>

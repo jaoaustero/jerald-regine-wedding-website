@@ -902,6 +902,115 @@ html:has(.s-unfold) {
 :is(.lace-veil, .ribbon) {
 	transform-origin: 50% 0;
 }
+/* Each parent leans over to their little one, who hops in the nest. */
+.songbird {
+	transform-box: fill-box;
+	transform-origin: 62% 100%;
+	animation: lean-over 4.8s ease-in-out infinite;
+}
+@keyframes lean-over {
+	0%,
+	6%,
+	34%,
+	100% {
+		transform: none;
+	}
+	12%,
+	26% {
+		transform: rotate(11deg);
+	}
+	19% {
+		transform: rotate(5deg);
+	}
+}
+.nestling {
+	animation: nest-hop 2.4s ease-in-out infinite;
+}
+@keyframes nest-hop {
+	0%,
+	40%,
+	100% {
+		transform: translateY(5px);
+	}
+	52%,
+	74% {
+		transform: translateY(-1px);
+	}
+	63% {
+		transform: translateY(2px);
+	}
+}
+.nest-heart {
+	animation: heart-rise 4.8s ease-out infinite;
+}
+@keyframes heart-rise {
+	0%,
+	10% {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	26% {
+		opacity: 1;
+	}
+	60%,
+	100% {
+		opacity: 0;
+		transform: translateY(-16px);
+	}
+}
+/* The quill leaves its pot, its tip follows the signature as that is written, and it goes back to rest. */
+.signature {
+	stroke-dasharray: 1 2;
+	animation: sign 9s linear infinite;
+}
+@keyframes sign {
+	0%,
+	11.9% {
+		stroke-dashoffset: 1;
+		opacity: 0;
+	}
+	12% {
+		stroke-dashoffset: 1;
+		opacity: 1;
+	}
+	48%,
+	92% {
+		stroke-dashoffset: 0;
+		opacity: 1;
+	}
+	97%,
+	100% {
+		stroke-dashoffset: 0;
+		opacity: 0;
+	}
+}
+.quill {
+	offset-rotate: 0deg;
+	offset-distance: 100%;
+	animation: quill-sign 9s linear infinite;
+}
+@keyframes quill-sign {
+	0%,
+	4% {
+		offset-distance: 0%;
+		translate: 100px 6px;
+		animation-timing-function: ease-in-out;
+	}
+	12% {
+		offset-distance: 0%;
+		translate: 0 0;
+	}
+	48% {
+		offset-distance: 100%;
+		translate: 0 0;
+		animation-timing-function: ease-in-out;
+	}
+	56%,
+	100% {
+		offset-distance: 100%;
+		translate: 42px 18px;
+	}
+}
 /* The two thin candles lean in and light the big one. All of this starts halfway, with every flame lit. */
 .taper {
 	--way: 1;

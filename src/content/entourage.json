@@ -8,16 +8,16 @@
       "columns": 2,
       "divider": true,
       "groups": [
-        { "role": "Parents of the groom", "names": ["Joseph Austero", "Joan Di"] },
-        { "role": "Parents of the bride", "names": ["Romeo Mendiola", "Marietta Mendiola"] }
+        { "role": "Parents of the groom", "drawing": "groom-nest", "names": ["Joseph Austero", "Joan Di"] },
+        { "role": "Parents of the bride", "drawing": "bride-nest", "names": ["Romeo Mendiola", "Marietta Mendiola"] }
       ]
     },
     {
       "columns": 2,
       "divider": true,
       "groups": [
-        { "role": "Principal sponsors", "names": ["[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]"] },
-        { "role": "Principal sponsors", "names": ["[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]"] }
+        { "role": "Principal sponsors", "drawing": "quill", "names": ["[MR. SPONSOR NAME]", "[MR. SPONSOR NAME]"] },
+        { "role": "Principal sponsors", "drawing": "quill", "names": ["[MRS. SPONSOR NAME]", "[MRS. SPONSOR NAME]"] }
       ]
     },
     {
