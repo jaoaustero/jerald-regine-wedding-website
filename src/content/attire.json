@@ -10,12 +10,29 @@
     { "name": "Peach", "color": "#F7CDB0" }
   ],
   "inspo": [
-    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 1" },
-    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 2" },
-    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 3" },
-    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 4" },
-    { "src": "", "caption": "[for her: outfit idea]", "alt": "Outfit inspo 5" },
-    { "src": "", "caption": "[for him: outfit idea]", "alt": "Outfit inspo 6" }
+    {
+      "src": "/photos/prenup/web/SHA08621.webp",
+      "caption": "[for her: outfit idea]",
+      "alt": "Jerald and Regine at the top of a wide stairway under a blue sky"
+    },
+    {
+      "src": "/photos/prenup/web/SHA08724.webp",
+      "caption": "[for him: outfit idea]",
+      "alt": "Jerald and Regine walking arm in arm down a city street at night"
+    },
+    { "src": "/photos/prenup/web/DSC01794.webp", "caption": "[for her: outfit idea]", "alt": "Jerald and Regine walking hand in hand into the sunlight" },
+    { "src": "/photos/prenup/web/DSCF8430.webp", "caption": "[for him: outfit idea]", "alt": "Jerald and Regine passing a terracotta wall on a quiet street" },
+    {
+      "src": "/photos/prenup/web/SHA08450.webp",
+      "caption": "[for her: outfit idea]",
+      "alt": "Jerald and Regine sharing a drink in a garden, seen through a cafe window"
+    },
+    {
+      "src": "/photos/prenup/web/DSC01596.webp",
+      "caption": "[for him: outfit idea]",
+      "alt": "Black and white portrait of Jerald and Regine side by side",
+      "focus": "50% 0%"
+    }
   ],
   "notes": [
     { "label": "For her", "text": "[DRESS LENGTH AND STYLE]" },
