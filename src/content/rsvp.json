@@ -8,5 +8,10 @@
   "thanks": {
     "title": "thank you, your reply is on its way",
     "body": "We've noted it down and can't wait to celebrate with you."
-  }
+  },
+  "thanksAnyway": {
+    "title": "thank you for letting us know",
+    "body": "We've noted it down. We'll miss you on the day!"
+  },
+  "ticket": { "heading": "Keep this for the day", "time": "ceremony at", "seat": "a seat for", "seats": "seats for" }
 }

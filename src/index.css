@@ -1619,6 +1619,151 @@ html:has(.s-unfold) {
 	animation: up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* ---------- The reply flies off ---------- */
+/* Once a reply is sent its card folds up (0s), an envelope like the one at the start comes for it
+   (0.9s), the flap closes (2s), it gets a seal (2.8s), and the dragonfly carries it off (3.6s).
+   useReplyFlight ends it. foldCard sets the sizes: --middle is the middle of the part of the card
+   that is on screen, where all of it happens. */
+.parcel {
+	position: relative;
+	perspective: 1400px;
+	perspective-origin: 50% var(--middle);
+	transform-origin: 50% var(--middle);
+	animation: carry-off 2.5s cubic-bezier(0.45, 0, 0.6, 1) 3.6s forwards;
+}
+@keyframes carry-off {
+	18% {
+		transform: translate(-26px, 34px) rotate(-5deg);
+	}
+	45% {
+		transform: translate(60px, -120px) rotate(8deg) scale(0.86);
+	}
+	62% {
+		transform: translate(20px, -220px) rotate(-6deg) scale(0.74);
+	}
+	to {
+		transform: translate(max(620px, 60vw), -620px) rotate(16deg) scale(0.45);
+	}
+}
+.parcel-card {
+	position: relative;
+}
+.parcel .parcel-card {
+	z-index: 2;
+	animation: fold-up 0.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+@keyframes fold-up {
+	to {
+		transform: translateY(calc(var(--shift) - 8px)) scale(var(--fold-x), var(--fold-y));
+	}
+}
+.parcel .parcel-card > * > * {
+	opacity: 0;
+	transition: opacity 0.35s;
+}
+/* The two creases it folds along. They are drawn thicker, as the card gets flatter. */
+.parcel .parcel-card::after {
+	content: '';
+	position: absolute;
+	inset: 33% 0;
+	border-block: calc(1px / var(--fold-y)) solid rgb(47 58 51 / 0.16);
+	animation: appear 0.3s 0.3s backwards;
+}
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+.mail {
+	position: absolute;
+	top: calc(var(--middle) - var(--envelope) / 3);
+	left: calc(50% - var(--envelope) / 2);
+	width: var(--envelope);
+	aspect-ratio: 3 / 2;
+	animation: mail-in 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.9s backwards;
+}
+@keyframes mail-in {
+	from {
+		opacity: 0;
+		transform: translateY(120px);
+	}
+}
+/* The flap goes over the card, and turns its plain side out, once it is halfway and stands edge-on. */
+.parcel .flap {
+	animation: flap-shut 0.9s cubic-bezier(0.5, 0, 0.2, 1) 2s backwards;
+}
+@keyframes flap-shut {
+	from {
+		transform: rotateX(180deg);
+	}
+	0%,
+	46% {
+		z-index: 1;
+	}
+	47% {
+		z-index: 4;
+	}
+}
+.parcel .flap-lining {
+	animation: lining-away 0.9s 2s backwards;
+}
+@keyframes lining-away {
+	0%,
+	46% {
+		opacity: 1;
+	}
+	47% {
+		opacity: 0;
+	}
+}
+.parcel-seal {
+	animation: seal-on 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 2.8s backwards;
+}
+@keyframes seal-on {
+	from {
+		scale: 0;
+	}
+}
+.carrier {
+	animation: carrier-in 1.1s cubic-bezier(0.3, 0.6, 0.3, 1) 2.3s backwards;
+}
+@keyframes carrier-in {
+	from {
+		opacity: 0;
+		transform: translate(420px, -260px) rotate(-12deg);
+	}
+	30% {
+		opacity: 1;
+	}
+}
+
+/* The ticket has a round notch at both ends of the line where its stub comes off. */
+.ticket {
+	--stub: 170px;
+	mask-image:
+		radial-gradient(circle at calc(100% - var(--stub)) 0, transparent 13px, black 13.5px),
+		radial-gradient(circle at calc(100% - var(--stub)) 100%, transparent 13px, black 13.5px);
+	mask-composite: intersect;
+}
+.ticket-stub {
+	width: var(--stub);
+	border-left: 3px dashed var(--color-paper);
+}
+@media (width < 40rem) {
+	.ticket {
+		--stub: 84px;
+		mask-image:
+			radial-gradient(circle at 0 calc(100% - var(--stub)), transparent 13px, black 13.5px),
+			radial-gradient(circle at 100% calc(100% - var(--stub)), transparent 13px, black 13.5px);
+	}
+	.ticket-stub {
+		width: auto;
+		height: var(--stub);
+		border-top: 3px dashed var(--color-paper);
+		border-left: 0;
+	}
+}
+
 /* ---------- Seal, waiting to be pressed ---------- */
 /* Once the site has loaded, the seal pulses with a soft glow until the guest presses it. */
 .seal-ready {

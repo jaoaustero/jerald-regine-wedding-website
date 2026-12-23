@@ -17,9 +17,10 @@ function withSeats(reply: Reply, seats: number): Reply {
 /**
  * Holds the reply of a guest found on the guest list, and sends it.
  * @param guest The guest who is replying.
+ * @param onSent Called with the reply once a form service has taken it.
  * @returns The reply so far, whether it is complete, its status and error, and the actions the form needs.
  */
-export function useRsvpForm(guest: Guest) {
+export function useRsvpForm(guest: Guest, onSent: (reply: Reply) => void) {
 	const [reply, setReply] = useState<Reply>(EMPTY_REPLY)
 	const [status, setStatus] = useState<RsvpStatus>('idle')
 	const [error, setError] = useState('')
@@ -43,7 +44,9 @@ export function useRsvpForm(guest: Guest) {
 		if (problem) return
 		setStatus('sending')
 		try {
-			setStatus(await sendReply(reply, guest))
+			const result = await sendReply(reply, guest)
+			setStatus(result)
+			if (result === 'sent') onSent(reply)
 		} catch (err) {
 			setStatus('idle')
 			setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')

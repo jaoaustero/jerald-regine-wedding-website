@@ -29,14 +29,14 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `entourage.json` | The couple's full names and every entourage group                                                    |
 | `attire.json`    | Colour palette, outfit photos and dress notes                                                        |
 | `gifts.json`     | Gift guide wording and optional bank or e-wallet details                                             |
-| `rsvp.json`      | Reply deadline and where replies are sent                                                            |
+| `rsvp.json`      | Reply deadline, where replies are sent, the thank-you and the ticket                                 |
 | `guests.json`    | Invited guests and how many seats each may reserve                                                   |
 
 The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait.
 
 ### Date and time
 
-`"wedding"` in `site.json` says when the wedding starts, and the tear-off calendar counts down to it. The `+08:00` at the end is Manila's time zone; keep it.
+`"wedding"` in `site.json` says when the wedding starts. The tear-off calendar counts down to it, and the ticket shows the day. The `+08:00` at the end is Manila's time zone; keep it.
 
 The times guests read are written out separately: `"date"` and `"time"` under `"hero"`, `"date"` under `"calendar"` and `"footer"`, the two times in `location.json`, and `schedule.json`. If the wedding moves, change those too.
 
@@ -77,6 +77,8 @@ The form does not send anywhere until `rsvp.json` says where:
 - `fallbackEmail`: used when `endpoint` is empty. The guest's email app opens with the reply written out, addressed here.
 
 With both empty, the form tells the guest it is not connected yet.
+
+Once `endpoint` has taken a reply, the card flies off and guests who are coming get a ticket. Guests who decline see `"thanksAnyway"` instead of `"thanks"`. With `fallbackEmail` the card stays where it is, as the guest still has to press send in their email app.
 
 ## Code layout
 

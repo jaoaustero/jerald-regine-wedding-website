@@ -1,16 +1,35 @@
 /**
+ * Finds how far down the page a sheet starts, by adding up the sheets above it.
+ */
+function startOf(own: Element | null): number {
+	let top = 0
+	for (const sheet of document.querySelectorAll<HTMLElement>('[data-sheet]')) {
+		if (sheet === own) break
+		top += sheet.offsetHeight
+	}
+	return top
+}
+
+/**
  * Scrolls to a section by its id. The sections are sticky sheets, so the browser's own
  * anchor jump lands in the wrong place; this adds up the sheets above instead.
  */
 export function scrollToSection(id: string): void {
-	const sheets = Array.from(document.querySelectorAll<HTMLElement>('[data-sheet]'))
-	let top = 0
-	for (const sheet of sheets) {
-		if (sheet.id === id) break
-		top += sheet.offsetHeight
-	}
+	const top = startOf(document.getElementById(id))
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 	window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+}
+
+/**
+ * Jumps to where an element is in the middle of the screen, or starts at the top of it when it
+ * does not fit.
+ */
+export function bringToMiddle(element: Element): void {
+	const sheet = element.closest('[data-sheet]')
+	if (!sheet) return
+	const { top, height } = element.getBoundingClientRect()
+	const above = Math.max(24, (window.innerHeight - height) / 2)
+	window.scrollTo({ top: startOf(sheet) + top - sheet.getBoundingClientRect().top - above, behavior: 'instant' })
 }
 
 /** Where the top of an element must be for the way through it to begin, as a share of the screen's height. */
