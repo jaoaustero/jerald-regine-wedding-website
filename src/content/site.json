@@ -8,6 +8,9 @@
     "monogram": "J&R",
     "hashtag": "#RegineIsJaoOne"
   },
+  "wedding": {
+    "starts": "2027-09-08T14:15:00+08:00"
+  },
   "loader": {
     "note": "you're invited",
     "waiting": ["picking flowers for you…", "writing your name on the envelope…", "warming the wax for the seal…"],
@@ -22,7 +25,8 @@
     "time": "02:15 PM",
     "venue": "Minor Basilica of San Sebastian, Quiapo, Manila",
     "button": "RSVP",
-    "scrollHint": "scroll to read the letter"
+    "scrollHint": "scroll to read the letter",
+    "calendar": { "date": "8 Sept 2027", "days": "days to go", "day": "day to go", "today": "it's today!", "after": "just married" }
   },
   "letter": {
     "greeting": "Dear family & friends,",

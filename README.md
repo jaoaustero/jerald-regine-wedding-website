@@ -20,19 +20,25 @@ Needs Node 20 or newer.
 
 Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder waiting for the real detail.
 
-| File             | What it holds                                                                 |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `site.json`      | Names, monogram, hero wording, date, venue, the letter, menu labels, footer   |
-| `photos.json`    | Prenup photos and captions                                                    |
-| `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time |
-| `schedule.json`  | Time and title of each part of the day                                        |
-| `entourage.json` | The couple's full names and every entourage group                             |
-| `attire.json`    | Colour palette, outfit photos and dress notes                                 |
-| `gifts.json`     | Gift guide wording and optional bank or e-wallet details                      |
-| `rsvp.json`      | Reply deadline and where replies are sent                                     |
-| `guests.json`    | Invited guests and how many seats each may reserve                            |
+| File             | What it holds                                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| `site.json`      | Names, monogram, hero wording, date, venue, when the wedding starts, the letter, menu labels, footer |
+| `photos.json`    | Prenup photos and captions                                                                           |
+| `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time                        |
+| `schedule.json`  | Time and title of each part of the day                                                               |
+| `entourage.json` | The couple's full names and every entourage group                                                    |
+| `attire.json`    | Colour palette, outfit photos and dress notes                                                        |
+| `gifts.json`     | Gift guide wording and optional bank or e-wallet details                                             |
+| `rsvp.json`      | Reply deadline and where replies are sent                                                            |
+| `guests.json`    | Invited guests and how many seats each may reserve                                                   |
 
 The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait.
+
+### Date and time
+
+`"wedding"` in `site.json` says when the wedding starts, and the tear-off calendar counts down to it. The `+08:00` at the end is Manila's time zone; keep it.
+
+The times guests read are written out separately: `"date"` and `"time"` under `"hero"`, `"date"` under `"calendar"` and `"footer"`, the two times in `location.json`, and `schedule.json`. If the wedding moves, change those too.
 
 ### Photos
 

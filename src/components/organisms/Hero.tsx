@@ -6,6 +6,7 @@ import type { PlaythingSpec } from '../molecules/Plaything'
 import { PlaythingSet } from '../molecules/PlaythingSet'
 import { ScrollHint } from '../molecules/ScrollHint'
 import { Sheet } from '../molecules/Sheet'
+import { TearOffCalendar } from '../molecules/TearOffCalendar'
 import { SiteNav } from './SiteNav'
 
 const PLAYTHINGS: PlaythingSpec[] = [
@@ -46,7 +47,7 @@ type Props = {
  * bottom of the screen, so the top of the next sheet shows that the page goes on.
  */
 export function Hero({ unfolding, entered, titleRef }: Props) {
-	const { couple, hero, menu } = site
+	const { couple, hero, menu, wedding } = site
 	return (
 		<Sheet
 			as="header"
@@ -65,6 +66,12 @@ export function Hero({ unfolding, entered, titleRef }: Props) {
 				<Sprig flip delay={-2} className="top-[110px] right-[max(-30px,4vw-60px)] w-[clamp(100px,15vw,220px)]" />
 			</div>
 			<Invitation couple={couple} hero={hero} titleRef={titleRef} />
+			<TearOffCalendar
+				starts={wedding.starts}
+				text={hero.calendar}
+				entered={entered}
+				className="reveal reveal-pop absolute right-[4%] bottom-4 z-[3] text-[6.4px] sm:bottom-7 sm:text-[8px] lg:right-[18%] xl:top-[62%] xl:right-auto xl:bottom-auto xl:left-[calc(50%+266px)] xl:text-[10px]"
+			/>
 			<ScrollHint text={hero.scrollHint} target="letter" />
 		</Sheet>
 	)

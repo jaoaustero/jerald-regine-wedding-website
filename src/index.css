@@ -335,6 +335,46 @@ html:has(.s-unfold) {
 	}
 }
 
+/* It comes back to the hero once the hero is in, lands on the ampersand and stays, opening and closing its wings. */
+.hero:not(.in) .butterfly-back {
+	visibility: hidden;
+}
+.hero.in .butterfly-back {
+	animation: flutter-in 2.6s cubic-bezier(0.25, 0.7, 0.3, 1) 1.8s backwards;
+}
+.butterfly-back .wing {
+	animation-duration: 1.5s;
+}
+.butterfly-rest {
+	rotate: 18deg;
+	animation: rest 9s ease-in-out 5s infinite;
+}
+@keyframes flutter-in {
+	from {
+		opacity: 0;
+		transform: translate(-60vw, 34vh) rotate(70deg);
+	}
+	20% {
+		opacity: 1;
+	}
+}
+@keyframes rest {
+	0%,
+	58%,
+	100% {
+		transform: none;
+	}
+	66% {
+		transform: translate(95%, -145%) rotate(24deg);
+	}
+	76% {
+		transform: translate(-85%, -183%) rotate(-22deg);
+	}
+	88% {
+		transform: translate(-20%, -39%) rotate(-6deg);
+	}
+}
+
 /* ---------- Petals on the air ---------- */
 /* Petal sets how long each one takes to --fall, --sway and --turn over, how wide it sways
    (--drift) and its head start (--lead). */
@@ -533,6 +573,59 @@ html:has(.s-unfold) {
 		animation: up linear both;
 		animation-timeline: view();
 		animation-range: entry 5% entry 45%;
+	}
+}
+
+/* ---------- The tear-off calendar ---------- */
+/* Its size follows its font size. The pages still to come show as edges behind the top one. */
+.calendar {
+	width: 15.2em;
+	height: 18.6em;
+	rotate: 4deg;
+	perspective: 70em;
+	transition:
+		rotate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+		scale 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.calendar:hover {
+	rotate: 0deg;
+	scale: 1.05;
+}
+.calendar::before,
+.calendar::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+.calendar::before {
+	z-index: -2;
+	translate: 0.5em 0.9em;
+	background: #f4efe4;
+	box-shadow: 0 1.4em 2.4em -1.4em rgb(47 58 51 / 0.55);
+}
+.calendar::after {
+	z-index: -1;
+	translate: 0.2em 0.4em;
+	background: var(--color-card);
+	box-shadow: 0 0 0 1px rgb(47 58 51 / 0.12);
+}
+.calendar-page.torn {
+	transform-origin: 12% 0;
+	animation: tear-off 1.5s cubic-bezier(0.45, 0, 0.75, 0.5) forwards;
+}
+@keyframes tear-off {
+	22% {
+		transform: rotate(-7deg) translateY(0.3em);
+	}
+	30% {
+		transform: rotate(-9deg) translate(-0.4em, 1em);
+	}
+	70% {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+		transform: translate(-12em, 33em) rotate(-62deg) rotateX(40deg);
 	}
 }
 
