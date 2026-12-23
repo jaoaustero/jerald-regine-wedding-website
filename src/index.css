@@ -882,6 +882,21 @@ html:has(.s-unfold) {
 	animation-name: pop;
 	animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
 }
+/* The tape on the calendar goes on once the calendar is in place. Safari draws its paper texture only
+   once, so it would stay blurred if that happened while the calendar is still small. */
+@keyframes tape-on {
+	from {
+		visibility: hidden;
+		opacity: 0;
+		translate: 6px -18px;
+	}
+	1% {
+		visibility: visible;
+	}
+}
+:where(.hero.in) .calendar > :last-child {
+	animation: tape-on 0.3s ease-out calc(var(--reveal-delay, 0s) + 0.85s) backwards;
+}
 @supports (animation-timeline: view()) {
 	.rise {
 		animation: up linear both;
