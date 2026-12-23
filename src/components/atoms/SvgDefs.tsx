@@ -68,6 +68,23 @@ function TapeSymbol() {
 }
 
 /**
+ * The flowery paper lining the inside of the envelope, used as fill="url(#lining)".
+ */
+function LiningPattern() {
+	return (
+		<pattern id="lining" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+			<rect width="46" height="46" fill="#F8E3E8" />
+			<use href="#bloom" x="4" y="5" width="17" height="17" style={{ color: '#FFFEFB' }} />
+			<use href="#bloom" x="27" y="28" width="13" height="13" style={{ color: '#F2B8C6' }} />
+			<g fill="#B4536B" opacity=".45">
+				<circle cx="33" cy="11" r="1.3" />
+				<circle cx="11" cy="34" r="1.3" />
+			</g>
+		</pattern>
+	)
+}
+
+/**
  * Hidden store of the shared drawings. Render it once, near the top of the page.
  */
 export function SvgDefs() {
@@ -76,6 +93,7 @@ export function SvgDefs() {
 			<BloomSymbol />
 			<SprigSymbol />
 			<TapeSymbol />
+			<LiningPattern />
 		</svg>
 	)
 }

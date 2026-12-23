@@ -1,14 +1,21 @@
+import type { Ref } from 'react'
+import { useGarden } from '../../hooks/useGarden'
 import type { Stage } from '../../hooks/useIntro'
-import { TONES } from '../../lib/palette'
-import { TornEdge } from '../atoms/TornEdge'
+import { useTilt } from '../../hooks/useTilt'
+import { PaperFolds } from '../atoms/PaperFolds'
 import { Envelope } from '../molecules/Envelope'
+import { Garden } from '../molecules/Garden'
+import type { NudgeText } from '../molecules/HandNudge'
+import { LoaderCaption } from '../molecules/LoaderCaption'
+import { Petals } from '../molecules/Petals'
+import { PlantHint } from '../molecules/PlantHint'
 
 const STAGE_CLASS: Record<Stage, string> = {
 	loading: '',
 	seal: 's-seal',
 	open: 's-seal s-open',
 	out: 's-seal s-open s-out',
-	peel: 's-seal s-open s-out s-peel',
+	unfold: 's-seal s-open s-out s-unfold',
 	done: '',
 }
 
@@ -17,28 +24,40 @@ type Props = {
 	/** Loading progress from 0 to 100. */
 	pct: number
 	couple: { first: string; second: string; monogram: string }
-	text: { note: string; caption: string }
+	/** The letter's note, the lines under the envelope, and the hint about planting flowers. */
+	text: { note: string; waiting: string[]; caption: string; nudge: NudgeText }
+	/** Points at the letter inside the envelope. */
+	letterRef: Ref<HTMLDivElement>
+	/** Points at the folds that open around the letter. */
+	foldsRef: Ref<HTMLDivElement>
 }
 
 /**
- * The opening screen: a sealed envelope that opens once everything has loaded,
- * then lifts away like a sheet of paper.
+ * The opening screen: a sealed envelope among drifting petals, with flowers that
+ * grow as the site loads and more wherever a guest presses. Once everything has
+ * loaded the envelope opens, leaving the letter to unfold over the whole screen
+ * and become the hero.
  */
-export function Loader({ stage, pct, couple, text }: Props) {
+export function Loader({ stage, pct, couple, text, letterRef, foldsRef }: Props) {
+	const tiltRef = useTilt<HTMLDivElement>()
+	const garden = useGarden()
 	return (
 		<div
+			ref={tiltRef}
 			role="status"
 			aria-label="Opening your invitation"
-			className={`ld fixed inset-0 z-[100] bg-[#E9F0E6] drop-shadow-[0_8px_10px_rgba(47,58,51,.18)] ${STAGE_CLASS[stage]}`}
+			onPointerDown={garden.plant}
+			className={`loader fixed inset-0 z-[100] touch-manipulation overflow-hidden select-none ${STAGE_CLASS[stage]}`}
 		>
+			<Petals depth="back" />
 			<div className="absolute inset-0 flex flex-col items-center justify-center gap-11 overflow-hidden">
-				<Envelope couple={couple} note={text.note} pct={pct} />
-				<div className="ldt flex flex-col items-center gap-1 px-5 text-center">
-					<p className="m-0 font-hand text-[28px] leading-tight">{text.caption}</p>
-					<p className="m-0 text-[13px] font-medium tracking-[.2em] text-sage">{pct}%</p>
-				</div>
+				<Envelope couple={couple} note={text.note} pct={pct} settled={stage !== 'loading'} letterRef={letterRef} />
+				<LoaderCaption waiting={text.waiting} caption={text.caption} pct={pct} />
 			</div>
-			<TornEdge color={TONES.green} seed={7} side="bottom" />
+			<Garden flowers={garden.flowers} />
+			<Petals depth="front" />
+			<PlantHint text={text.nudge} />
+			{stage === 'unfold' && <PaperFolds foldsRef={foldsRef} />}
 		</div>
 	)
 }

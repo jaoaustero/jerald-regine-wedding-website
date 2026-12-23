@@ -1,3 +1,8 @@
+import { useFontReady } from '../../hooks/useFontReady'
+
+/** The monogram's font; the letters stay out of the wax until it has loaded. */
+const MONOGRAM_FONT = 'italic 31px "Playfair Display Variable"'
+
 type Props = {
 	/** Letters pressed into the wax. */
 	monogram: string
@@ -11,9 +16,11 @@ type Props = {
  * A wax seal with a monogram and a ring that fills as the site loads.
  */
 export function WaxSeal({ monogram, pct, label }: Props) {
+	const pressed = useFontReady(MONOGRAM_FONT)
 	return (
 		<div className="seal absolute top-[60%] left-1/2 z-[5] aspect-square w-[24%]">
 			<svg aria-hidden="true" viewBox="0 0 100 100" className="absolute -inset-[16%] size-[132%] -rotate-90">
+				<circle cx="50" cy="50" r="46" fill="none" stroke="#B4536B" strokeWidth="2" opacity=".16" />
 				<circle
 					cx="50"
 					cy="50"
@@ -31,7 +38,16 @@ export function WaxSeal({ monogram, pct, label }: Props) {
 			/>
 			<svg role="img" aria-label={label} viewBox="0 0 100 100" className="absolute inset-0 size-full">
 				<circle cx="50" cy="50" r="36" fill="none" stroke="#8C354C" strokeWidth="1.5" opacity=".6" />
-				<text x="50" y="61" textAnchor="middle" fontFamily="'Playfair Display Variable', serif" fontStyle="italic" fontSize="31" fill="#FCE6EA">
+				<text
+					className={`monogram ${pressed ? 'on' : ''}`}
+					x="50"
+					y="61"
+					textAnchor="middle"
+					fontFamily="'Playfair Display Variable', serif"
+					fontStyle="italic"
+					fontSize="31"
+					fill="#FCE6EA"
+				>
 					{monogram}
 				</text>
 			</svg>

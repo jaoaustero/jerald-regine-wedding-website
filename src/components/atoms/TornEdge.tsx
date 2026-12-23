@@ -5,21 +5,18 @@ type Props = {
 	color: string
 	/** Any whole number; each seed gives a different tear. */
 	seed: number
-	/** "top" sits above the sheet, "bottom" hangs below it. */
-	side?: 'top' | 'bottom'
 }
 
 /**
- * The ragged edge of a torn sheet of paper.
+ * The ragged top edge of a torn sheet of paper.
  */
-export function TornEdge({ color, seed, side = 'top' }: Props) {
-	const place = side === 'top' ? 'bottom-[calc(100%-1px)] drop-shadow-[0_-5px_5px_rgba(47,58,51,.12)]' : 'top-[calc(100%-1px)] -scale-y-100'
+export function TornEdge({ color, seed }: Props) {
 	return (
 		<svg
 			aria-hidden="true"
 			viewBox="0 0 1200 20"
 			preserveAspectRatio="none"
-			className={`pointer-events-none absolute left-0 h-[18px] w-full ${place}`}
+			className="pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[18px] w-full drop-shadow-[0_-5px_5px_rgba(47,58,51,.12)]"
 			style={{ color }}
 		>
 			<path fill="currentColor" d={tearPath(seed)} />

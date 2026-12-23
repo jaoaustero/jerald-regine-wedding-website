@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useScrollLock } from './useScrollLock'
 
-export type Stage = 'loading' | 'seal' | 'open' | 'out' | 'peel' | 'done'
+export type Stage = 'loading' | 'seal' | 'open' | 'out' | 'unfold' | 'done'
 
-/** When each step of the envelope opening starts, in ms after loading reaches 100%. */
+/**
+ * When each step of the envelope opening starts, in ms after loading reaches 100%.
+ * "unfold" lasts as long as the paper takes to open and the names to land on it
+ * (the folds in index.css, FLIGHT in usePaperReveal).
+ */
 const OPENING: [number, Stage][] = [
 	[400, 'seal'],
 	[950, 'open'],
-	[2750, 'out'],
-	[3350, 'peel'],
-	[4700, 'done'],
+	[2650, 'out'],
+	[3500, 'unfold'],
+	[5300, 'done'],
 ]
-const HERO_ENTERS_AT = 3850
+const HERO_ENTERS_AT = 5150
 const GIVE_UP_AFTER = 10000
 
 /**

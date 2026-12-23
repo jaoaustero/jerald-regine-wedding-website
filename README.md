@@ -31,6 +31,8 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `gifts.json`     | Gift guide wording and optional bank or e-wallet details                      |
 | `rsvp.json`      | Reply deadline, seat limit and where replies are sent                         |
 
+The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait.
+
 ### Photos
 
 Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then set the matching `"src"` in the JSON, for example `"src": "/photos/01.jpg"`. An empty `"src"` shows a tinted placeholder. The opening envelope waits until every listed picture has loaded, so list small web copies rather than camera originals. The prenup copies in `public/photos/prenup/web/` were made with:

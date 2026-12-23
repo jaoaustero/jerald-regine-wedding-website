@@ -1,11 +1,16 @@
 /**
  * Two names joined by a rose italic ampersand. Renders inline; wrap it in the
- * element that sets the size.
+ * element that sets the size. Each word is marked with data-word so the opening
+ * animation can move it.
  */
 export function CoupleNames({ first, second }: { first: string; second: string }) {
 	return (
 		<>
-			<span>{first}</span> <span className="text-rose italic">&amp;</span> <span>{second}</span>
+			<span data-word>{first}</span>{' '}
+			<span data-word className="text-rose italic">
+				&amp;
+			</span>{' '}
+			<span data-word>{second}</span>
 		</>
 	)
 }

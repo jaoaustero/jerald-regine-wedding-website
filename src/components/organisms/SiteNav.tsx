@@ -22,13 +22,13 @@ export function SiteNav({ mark, hashtag, items }: Props) {
 	const ref = useDismiss<HTMLDivElement>(open, close)
 	return (
 		<nav aria-label="Sections" className="relative z-40 flex w-full max-w-[1120px] items-center justify-between gap-3">
-			<SectionLink target="top" className="py-2.5 font-serif text-[22px] italic no-underline">
+			<SectionLink target="top" className="reveal py-2.5 font-serif text-[22px] italic no-underline">
 				{mark}
 			</SectionLink>
-			<p className="absolute top-1/2 left-1/2 m-0 hidden -translate-1/2 sm:block">
+			<p className="reveal absolute top-1/2 left-1/2 m-0 hidden -translate-1/2 sm:block">
 				<Hashtag tag={hashtag} className="text-[28px]" />
 			</p>
-			<div ref={ref} className="relative">
+			<div ref={ref} className="reveal relative">
 				<MenuToggle open={open} onToggle={() => setOpen((v) => !v)} />
 				{open && <MenuList items={items} onNavigate={close} />}
 			</div>

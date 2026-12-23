@@ -1,5 +1,6 @@
 import { preloadList, site } from '../content'
 import { useIntro } from '../hooks/useIntro'
+import { usePaperReveal } from '../hooks/usePaperReveal'
 import { Attire } from '../components/organisms/Attire'
 import { Entourage } from '../components/organisms/Entourage'
 import { Footer } from '../components/organisms/Footer'
@@ -18,9 +19,16 @@ import { InvitationTemplate } from '../components/templates/InvitationTemplate'
  */
 export function HomePage() {
 	const intro = useIntro(preloadList)
-	const loader = intro.stage !== 'done' && <Loader stage={intro.stage} pct={intro.pct} couple={site.couple} text={site.loader} />
+	const paper = usePaperReveal(intro.stage)
+	const loader = intro.stage !== 'done' && (
+		<Loader stage={intro.stage} pct={intro.pct} couple={site.couple} text={site.loader} letterRef={paper.letterRef} foldsRef={paper.foldsRef} />
+	)
 	return (
-		<InvitationTemplate overlay={loader} header={<Hero entered={intro.heroIn} />} footer={<Footer onReplay={intro.replay} />}>
+		<InvitationTemplate
+			overlay={loader}
+			header={<Hero unfolding={intro.stage === 'unfold'} entered={intro.heroIn} titleRef={paper.titleRef} />}
+			footer={<Footer onReplay={intro.replay} />}
+		>
 			<Letter />
 			<Photos />
 			<Location />

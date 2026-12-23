@@ -10,7 +10,9 @@
   },
   "loader": {
     "note": "you're invited",
-    "caption": "sealed with love, opening your invitation"
+    "waiting": ["picking flowers for you…", "writing your name on the envelope…", "warming the wax for the seal…"],
+    "caption": "sealed with love, opening your invitation",
+    "nudge": { "mouse": "click anywhere to plant a flower", "touch": "tap anywhere to plant a flower" }
   },
   "hero": {
     "eyebrow": "Together with their families",
