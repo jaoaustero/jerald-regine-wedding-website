@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { foldCard } from '../lib/fold'
 import { prefersLessMotion } from '../lib/motion'
 import type { Reply } from '../lib/rsvp'
-import { bringToMiddle } from '../lib/scroll'
+import { bringToMiddle, fillScreen } from '../lib/scroll'
 
 /** How long it takes until the dragonfly has carried the reply away, in ms. index.css times the steps. */
 const FLIGHT = 5900
@@ -20,11 +20,13 @@ export function useReplyFlight() {
 	const [stage, setStage] = useState<'here' | 'flying' | 'gone'>('here')
 	const [sizes, setSizes] = useState<CSSProperties>()
 
-	/** Folds the card up and sends it off. */
+	/** Folds the card up and sends it off, while the page glides to where only the RSVP is in view. */
 	const launch = (sent: Reply) => {
 		setReply(sent)
-		if (cardRef.current) setSizes(foldCard(cardRef.current))
-		setStage(prefersLessMotion() ? 'gone' : 'flying')
+		const card = cardRef.current
+		if (!card || prefersLessMotion()) return setStage('gone')
+		setSizes(foldCard(card, fillScreen(card)))
+		setStage('flying')
 	}
 
 	useEffect(() => {

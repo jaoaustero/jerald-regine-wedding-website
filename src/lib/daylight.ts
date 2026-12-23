@@ -1,7 +1,25 @@
+/** The colours of each painted sky, from the top down, with where each one sits. */
+export const SKIES = {
+	day: { 0: '#BFDDEC', 1: '#F6F3E8' },
+	gold: { 0: '#E9E4D0', 1: '#F9D9A0' },
+	sunset: { 0: '#C9B3DC', 0.55: '#F2B8C6', 1: '#F8C79B' },
+	night: { 0: '#2D3A5A', 1: '#80739F' },
+}
+
+export type Sky = keyof typeof SKIES
+
+/**
+ * Writes a sky as a CSS background.
+ */
+export function skyBackground(sky: Sky): string {
+	const stops = Object.entries(SKIES[sky]).map(([at, color]) => `${color} ${Number(at) * 100}%`)
+	return `linear-gradient(${stops.join(', ')})`
+}
+
 /** What the view from the window looks like at one time of day. */
 export type Light = {
 	/** Which of the painted skies shows. */
-	sky: 'day' | 'gold' | 'sunset' | 'night'
+	sky: Sky
 	/** Where the sun is, in the window's own units. */
 	sun: readonly [x: number, y: number]
 	/** How much darker than by day it is, from 0 to 1. */

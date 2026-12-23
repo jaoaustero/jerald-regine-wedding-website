@@ -15,12 +15,12 @@ const LINK = 'inline-flex min-h-11 items-center underline'
 export function AddToCalendar({ text }: { text: CalendarText }) {
 	const [open, setOpen] = useState(false)
 	return (
-		<div className="flex flex-col items-center gap-1.5">
+		<div className="relative flex flex-col items-center gap-1.5">
 			<Button aria-expanded={open} onClick={() => setOpen(!open)}>
 				{text.button}
 			</Button>
 			{open && (
-				<ul className="step-in m-0 flex list-none flex-col items-center p-0 font-hand text-2xl leading-tight">
+				<ul className="step-in m-0 flex list-none flex-col items-center p-0 font-hand text-2xl leading-tight sm:absolute sm:top-full sm:w-max sm:pt-1.5">
 					<li>
 						<a href={googleCalendarLink()} target="_blank" rel="noreferrer" className={LINK}>
 							{text.google}

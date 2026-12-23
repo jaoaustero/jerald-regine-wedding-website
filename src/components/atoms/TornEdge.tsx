@@ -16,7 +16,7 @@ export function TornEdge({ color, seed }: Props) {
 			aria-hidden="true"
 			viewBox="0 0 1200 20"
 			preserveAspectRatio="none"
-			className="pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[18px] w-full drop-shadow-[0_-5px_5px_rgba(47,58,51,.12)]"
+			className="torn-edge pointer-events-none absolute bottom-[calc(100%-1px)] left-0 h-[18px] w-full drop-shadow-[0_-5px_5px_rgba(47,58,51,.12)]"
 			style={{ color }}
 		>
 			<path fill="currentColor" d={tearPath(seed)} />

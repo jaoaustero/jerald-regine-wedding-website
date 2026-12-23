@@ -90,9 +90,9 @@ The form does not send anywhere until `rsvp.json` says where:
 - `endpoint`: a form service URL that accepts a JSON `POST` (Formspree, Getform and similar). Each reply is sent as `name` (as written in `guests.json`), `email`, `guestOf`, `attending`, `seats` (how many are coming), `seatsSaved` (the guest's seats in `guests.json`), `companions` (the other names) and `note`. Anything in `extraFields` is added to every reply, for services that need a key.
 - `fallbackEmail`: used when `endpoint` is empty. The guest's email app opens with the reply written out, addressed here.
 
-With both empty, the form tells the guest it is not connected yet. On your own copy (`npm run dev`) it pretends to send instead, so you can watch the card fly off and the ticket appear. Nothing leaves your computer, and the browser's console shows what would have been sent.
+With both empty, the form tells the guest it is not connected yet. On your own copy (`npm run dev`) it pretends to send instead, so you can watch the card fly off, the fireworks and the ticket. Nothing leaves your computer, and the browser's console shows what would have been sent.
 
-Once `endpoint` has taken a reply, the card flies off and guests who are coming get a ticket. Guests who decline see `"thanksAnyway"` instead of `"thanks"`.
+Once `endpoint` has taken a reply, the card flies off. For guests who are coming the sun then sets over the page (`EVENING` in `src/hooks/useEvening.ts` says when), and their ticket comes out of a heart of fireworks. More fireworks go up for as long as they stay there. Guests who decline only see the words in `"thanksAnyway"` instead of `"thanks"`.
 
 A reply can't be changed once it is sent. A guest who reloads the page can send a new one, so if a name comes in twice, go by the later reply. With `fallbackEmail` the card stays where it is, as the guest still has to press send in their email app, and they can go back to their reply.
 

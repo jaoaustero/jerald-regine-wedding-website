@@ -882,8 +882,8 @@ html:has(.s-unfold) {
 	animation-name: pop;
 	animation-timing-function: cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-/* The tape on the calendar goes on once the calendar is in place. Safari draws its paper texture only
-   once, so it would stay blurred if that happened while the calendar is still small. */
+/* The tape on the calendar and on the ticket goes on once they are in place. Safari draws its paper
+   texture only once, so it would stay blurred if that happened while they are still small. */
 @keyframes tape-on {
 	from {
 		visibility: hidden;
@@ -2126,7 +2126,7 @@ html:has(.s-unfold) {
 	}
 }
 
-/* Each firework climbs, bursts, then fades as its sparks fall. Fireworks.tsx sets --at. */
+/* Each firework climbs, bursts, then fades as its sparks fall. Fireworks.tsx and Skyrocket.tsx set --at. */
 .fireworks:not(.lit) * {
 	animation-play-state: paused;
 }
@@ -2137,7 +2137,7 @@ html:has(.s-unfold) {
 @keyframes rocket {
 	0% {
 		opacity: 0;
-		transform: translateY(260px) scaleY(1.6);
+		transform: translateY(var(--climb, 260px)) scaleY(1.6);
 	}
 	3%,
 	14% {
@@ -2171,6 +2171,33 @@ html:has(.s-unfold) {
 		opacity: 0;
 		transform: translateY(14px) scale(1.06);
 	}
+}
+/* Those over the RSVP go up once each, from the bottom of the screen, and light up the sky as they
+   burst. useFireworks.ts keeps new ones coming. */
+.skyrocket {
+	--climb: calc(70vh / var(--scale));
+	scale: var(--scale);
+}
+.skyrocket > * {
+	opacity: 0;
+	animation-iteration-count: 1;
+}
+.flash {
+	background: radial-gradient(closest-side, currentColor, transparent);
+	animation: flash 1.1s ease-out calc(var(--at) + 0.95s) backwards;
+}
+@keyframes flash {
+	from {
+		opacity: 0;
+		transform: scale(0.2);
+	}
+	18% {
+		opacity: 0.6;
+		transform: scale(1.1);
+	}
+}
+.evening .dusk {
+	transition-duration: 1s;
 }
 
 /* ---------- Pointing hand ---------- */
@@ -2471,7 +2498,7 @@ html:has(.s-unfold) {
 		transform: translate(20px, -220px) rotate(-6deg) scale(0.74);
 	}
 	to {
-		transform: translate(max(620px, 60vw), -620px) rotate(16deg) scale(0.45);
+		transform: translate(max(620px, 60vw), min(-620px, -75vh)) rotate(16deg) scale(0.45);
 	}
 }
 .parcel-card {
@@ -2564,6 +2591,73 @@ html:has(.s-unfold) {
 	30% {
 		opacity: 1;
 	}
+}
+
+/* ---------- The thank-you ---------- */
+/* A flower opens, the title is written and the rest follows. For a guest who is coming all of that
+   waits for the heart to burst (0.8s after the reply is gone), as their ticket comes out of it. */
+.reply-sent {
+	--from: 0.2s;
+}
+.reply-sent:has(.ticket) {
+	--from: 2.1s;
+}
+.thanks-flower {
+	animation: pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) var(--from, 0s) backwards;
+}
+.thanks-title {
+	animation: write 1.1s ease-in-out calc(var(--from, 0s) + 0.2s) backwards;
+}
+.thanks-rest {
+	animation: up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--from, 0s) + 1s) backwards;
+}
+.ticket-in {
+	animation: ticket-in 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) 1.45s backwards;
+}
+@keyframes ticket-in {
+	from {
+		opacity: 0;
+		scale: 0.05;
+		rotate: -24deg;
+	}
+	25% {
+		opacity: 1;
+	}
+}
+.ticket-in > :last-child {
+	animation: tape-on 0.3s ease-out 2.4s backwards;
+}
+/* The words are light by night. */
+.by-night .thanks-title {
+	color: #fbd3dd;
+}
+.by-night .thanks-rest,
+.by-night .thanks-rest a {
+	color: var(--color-paper);
+}
+/* The torn edge of the sheet, which guests see once they scroll up, is as dark as the top of the sky. */
+#rsvp:has(.by-night) > .torn-edge path {
+	fill: #2d3a5a;
+}
+/* On screens higher than the sheet it grows until it fills them, so the footer is out of sight by then. */
+#rsvp:has(.parcel, .reply-sent) {
+	min-height: calc(100lvh + 48px);
+	animation: make-room 0.8s ease-out;
+}
+@keyframes make-room {
+	from {
+		min-height: 0;
+	}
+}
+/* The flower at the side of the sheet fades out as the card leaves, and comes back with the thank-you. */
+#rsvp:has(.parcel) > .sway {
+	opacity: 0;
+	transition: opacity 0.6s;
+}
+#rsvp:has(.reply-sent) > .sway {
+	animation:
+		sway 5s ease-in-out infinite alternate,
+		fadein 1.2s 0.2s backwards;
 }
 
 /* The ticket has a round notch at both ends of the line where its stub comes off. */

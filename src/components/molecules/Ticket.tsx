@@ -26,7 +26,7 @@ type Props = {
  */
 export function Ticket({ heading, name, day, place, time, seats, seatsLabel, monogram }: Props) {
 	return (
-		<div className="relative w-full max-w-[620px] -rotate-[1.4deg] text-left drop-shadow-[0_16px_18px_rgba(47,58,51,.2)]">
+		<div className="ticket-in relative w-full max-w-[620px] -rotate-[1.4deg] text-left drop-shadow-[0_16px_18px_rgba(47,58,51,.2)]">
 			<div className="ticket flex flex-col sm:flex-row">
 				<div className="flex flex-1 flex-col gap-0.5 bg-card px-7 pt-8 pb-6 sm:pl-9">
 					<Eyebrow>{heading}</Eyebrow>

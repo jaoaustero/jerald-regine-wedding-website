@@ -1,3 +1,5 @@
+import { Moon } from './Moon'
+
 /** The stars: middle and size. */
 const STARS = [
 	[60, 210, 2.6],
@@ -24,13 +26,7 @@ export function NightSky({ out }: { out: boolean }) {
 				))}
 			</g>
 			<g className="orb" style={{ transform: out ? 'translate(288px, 232px) scale(.86)' : 'translate(60px, -60px)' }}>
-				<path
-					d="M10 -26 C -14 -24, -26 -4, -16 14 C -8 28, 12 30, 22 18 C 4 18, -6 -6, 10 -26 Z"
-					fill="#FFFEFB"
-					stroke="#2F3A33"
-					strokeWidth="1.6"
-					strokeLinejoin="round"
-				/>
+				<Moon />
 			</g>
 		</>
 	)

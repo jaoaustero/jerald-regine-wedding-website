@@ -1,12 +1,4 @@
-import type { Light } from '../../../lib/daylight'
-
-/** The colours of each sky, from the top down, with where each one sits. */
-const SKIES = {
-	day: { 0: '#BFDDEC', 1: '#F6F3E8' },
-	gold: { 0: '#E9E4D0', 1: '#F9D9A0' },
-	sunset: { 0: '#C9B3DC', 0.55: '#F2B8C6', 1: '#F8C79B' },
-	night: { 0: '#2D3A5A', 1: '#80739F' },
-}
+import { SKIES, type Light } from '../../../lib/daylight'
 
 /** The clouds, and how far into its drift each one starts, in seconds. */
 const CLOUDS = [

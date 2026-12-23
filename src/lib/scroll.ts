@@ -32,6 +32,25 @@ export function bringToMiddle(element: Element): void {
 	window.scrollTo({ top: startOf(sheet) + top - sheet.getBoundingClientRect().top - above, behavior: 'instant' })
 }
 
+/** How far the torn edge of the next sheet sticks out above it, with its shadow, in px. */
+const TORN = 24
+
+/**
+ * Glides to the nearest place where the sheet an element is on fills the screen, so that the sheets
+ * above and below are out of sight.
+ * @returns How far up the screen the element moves on the way, in px.
+ */
+export function fillScreen(element: Element): number {
+	const sheet = element.closest<HTMLElement>('[data-sheet]')
+	if (!sheet) return 0
+	const start = startOf(sheet)
+	const spare = Math.max(0, sheet.offsetHeight - window.innerHeight - TORN)
+	const top = Math.min(Math.max(window.scrollY, start), start + spare)
+	const rise = sheet.getBoundingClientRect().top - (start - top)
+	window.scrollTo({ top, behavior: 'smooth' })
+	return rise
+}
+
 /** Where the top of an element must be for the way through it to begin, as a share of the screen's height. */
 const BEGIN = 0.5
 
