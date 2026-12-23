@@ -1,11 +1,10 @@
 import type { Ref } from 'react'
-import { BUTTON_VARIANTS } from '../atoms/Button'
 import { CoupleNames } from '../atoms/CoupleNames'
 import { Eyebrow } from '../atoms/Eyebrow'
 import { Hashtag } from '../atoms/Hashtag'
 import { RestingButterfly } from '../atoms/RestingButterfly'
-import { SectionLink } from '../atoms/SectionLink'
 import { WobblyLine } from '../atoms/WobblyLine'
+import { TicketLink } from './TicketLink'
 
 type Props = {
 	couple: { first: string; second: string; hashtag: string }
@@ -37,9 +36,7 @@ export function Invitation({ couple, hero, titleRef }: Props) {
 				</span>
 				<span>{hero.venue}</span>
 			</p>
-			<SectionLink target="rsvp" className={`reveal mt-2.5 min-h-12 px-[34px] ${BUTTON_VARIANTS.pill}`}>
-				{hero.button}
-			</SectionLink>
+			<TicketLink target="rsvp" label={hero.button} className="reveal mt-2.5" />
 		</div>
 	)
 }
