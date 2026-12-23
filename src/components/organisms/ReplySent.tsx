@@ -24,7 +24,7 @@ export function ReplySent({ ref, guest, reply, onEdit }: Props) {
 	const { ticket } = rsvp
 	return (
 		<div ref={ref} tabIndex={-1} className="step-in w-full max-w-[660px] outline-none">
-			<RsvpThanks {...(coming ? rsvp.thanks : rsvp.thanksAnyway)} onEdit={onEdit}>
+			<RsvpThanks {...(coming ? rsvp.thanks : rsvp.thanksAnyway)} coming={coming} onEdit={onEdit}>
 				{coming && (
 					<div className="mt-6 mb-3 flex w-full justify-center">
 						<Ticket

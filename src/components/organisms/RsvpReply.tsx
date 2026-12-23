@@ -24,7 +24,7 @@ type Props = {
  */
 export function RsvpReply({ guest, onForget, onSent }: Props) {
 	const form = useRsvpForm(guest, onSent)
-	if (form.status === 'mailed') return <RsvpThanks {...MAILED} onEdit={form.edit} />
+	if (form.status === 'mailed') return <RsvpThanks {...MAILED} coming={form.reply.answer === 'yes'} onEdit={form.edit} />
 	return (
 		<>
 			<GuestGreeting guest={guest} onForget={onForget} />

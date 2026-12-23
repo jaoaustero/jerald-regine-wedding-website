@@ -13,5 +13,6 @@
     "title": "thank you for letting us know",
     "body": "We've noted it down. We'll miss you on the day!"
   },
-  "ticket": { "heading": "Keep this for the day", "time": "ceremony at", "seat": "a seat for", "seats": "seats for" }
+  "ticket": { "heading": "Keep this for the day", "time": "ceremony at", "seat": "a seat for", "seats": "seats for" },
+  "calendar": { "button": "Add to my calendar", "google": "Google Calendar", "file": "Apple Calendar or Outlook" }
 }
