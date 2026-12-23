@@ -84,14 +84,40 @@ html:has(.s-unfold) {
 	background: var(--color-paper);
 	transition: background-color 0.25s 0.95s;
 }
-/* The words stay to see the envelope open; the percentage goes as soon as it starts. */
+/* --words is the room kept for what stands under the envelope, so nothing moves as that changes,
+   --gap is what lies between the two, and --air what is left free above and below it all. */
+.loader {
+	--screen: 100vh;
+	--words: 150px;
+	--gap: 36px;
+	--air: 88px;
+}
+/* On a phone the screen is shorter than 100vh while the browser's bars are showing. */
+@supports (height: 100svh) {
+	.loader {
+		--screen: 100svh;
+	}
+}
+@media (width < 40rem) {
+	.loader {
+		--words: 220px;
+		--gap: 20px;
+	}
+}
+@media (max-height: 600px) {
+	.loader {
+		--air: 44px;
+	}
+}
+.ldt {
+	min-height: var(--words);
+}
+/* The words stay to see the envelope open. */
 .ldt,
-.pct,
 .plant-hint {
 	transition: opacity 0.4s;
 }
-.s-out :is(.ldt, .plant-hint),
-.s-seal .pct {
+.s-out :is(.ldt, .plant-hint) {
 	opacity: 0;
 }
 /* The monogram is pressed into the wax once its font has loaded. */
@@ -116,19 +142,36 @@ html:has(.s-unfold) {
 .plant-hint {
 	animation: fadein 0.8s ease 1.5s backwards;
 }
-@media (max-height: 480px) {
+@media (max-height: 600px) {
 	.plant-hint {
 		display: none;
+	}
+}
+/* On a phone held sideways the words stand beside the envelope. */
+@media (max-height: 480px) and (min-width: 540px) {
+	.loader-scene {
+		flex-direction: row;
+		gap: 3vw;
+		padding-inline: 4vw;
+	}
+	.loader-scene .env {
+		--env-w: min(44vw, (var(--screen) - 40px) * 0.97);
+		flex: none;
+	}
+	.loader-scene .ldt {
+		flex: 0 1 370px;
+		min-height: 0;
+		padding-inline: 0;
 	}
 }
 
 /* ---------- Opening envelope ---------- */
 /* The envelope shrinks on a short screen so its flowers and the words below still fit.
-   The flowers stand a third of its width above it, which the margin leaves room for. */
+   The flowers stand over a third of its width above it, which the margin leaves room for. */
 .env {
-	--env-w: min(520px, 82vw, max(240px, (100vh - 244px) * 1.03));
+	--env-w: min(520px, 82vw, max(200px, (var(--screen) - var(--words) - var(--gap) - var(--air)) * 0.99));
 	width: var(--env-w);
-	margin-top: calc(var(--env-w) * 0.3);
+	margin-top: calc(var(--env-w) * 0.34);
 	/* It leans towards the mouse: useTilt sets --tilt-x and --tilt-y, each from -1 to 1. */
 	transform: perspective(1100px) rotateX(calc(var(--tilt-y, 0) * -4deg)) rotateY(calc(var(--tilt-x, 0) * 6deg));
 	transition: transform 0.4s ease-out;
@@ -137,11 +180,9 @@ html:has(.s-unfold) {
 		arrive 1s cubic-bezier(0.2, 0.8, 0.25, 1.1) backwards,
 		afloat 6s ease-in-out 1s infinite;
 }
-/* On a phone the screen is shorter than 100vh while the browser's bars are showing. */
-@supports (height: 100svh) {
-	.env {
-		--env-w: min(520px, 82vw, max(240px, (100svh - 244px) * 1.03));
-	}
+/* Once it has landed, it holds still while a guest writes on it. */
+.env:has(input:focus) {
+	animation-play-state: running, paused;
 }
 /* Before it opens it turns to face straight ahead and stops floating; useSettle eases it back to its place. */
 .s-seal .env {
@@ -247,6 +288,156 @@ html:has(.s-unfold) {
 }
 .s-open .flap-lining {
 	opacity: 1;
+}
+
+/* ---------- The front of the envelope ---------- */
+/* Its front and its back turn over together, each hidden while it faces away. */
+.side {
+	position: absolute;
+	inset: 0;
+	perspective: 1400px;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	transform: perspective(1400px) rotateY(0deg);
+	transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.sides:not(.turned) .side-seal {
+	transform: perspective(1400px) rotateY(-180deg);
+}
+.sides.turned .side-address {
+	transform: perspective(1400px) rotateY(180deg);
+}
+.stamp-place {
+	position: absolute;
+	top: 6.3%;
+	right: 4.6%;
+	width: 16.9%;
+	aspect-ratio: 88 / 112;
+}
+/* The field is the line's full width, and at least as high as a fingertip. */
+.name-line input {
+	--high: calc(var(--env-w) * 0.112);
+	display: block;
+	width: 100%;
+	height: max(44px, var(--high));
+	margin-top: min(0px, var(--high) - 44px);
+	padding: max(0px, 44px - var(--high)) 0 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	text-align: center;
+	font-family: var(--font-hand);
+	font-weight: 500;
+	line-height: 1.25;
+	color: var(--color-ink);
+	user-select: text;
+	-webkit-user-select: text;
+}
+.name-line input:read-only {
+	pointer-events: none;
+}
+/* Browsers colour a field they filled in. This paints it over with the envelope's paper. */
+.name-line input:autofill {
+	box-shadow: inset 0 0 0 100px #fbf6ee;
+}
+.name-line path {
+	transition: stroke 0.3s;
+}
+.name-line:has(input:focus) path {
+	stroke: var(--color-rose);
+	stroke-width: 2.4;
+}
+.hand-in {
+	animation: write 0.9s ease-in-out;
+}
+.hand-in-late {
+	animation: write 0.8s ease-in-out 0.9s backwards;
+}
+/* The postmark comes down on the stamp once the dragonfly has let go of it, and the envelope feels it. */
+.postmark {
+	rotate: -7deg;
+	opacity: 0.85;
+	animation: postmark 0.22s cubic-bezier(0.5, 0, 0.9, 0.6) 0.5s backwards;
+}
+@keyframes postmark {
+	from {
+		opacity: 0;
+		transform: scale(1.7) rotate(-14deg);
+	}
+	50% {
+		opacity: 0.85;
+	}
+}
+.sides.stamped {
+	animation: thump 0.4s ease-out 0.68s;
+}
+@keyframes thump {
+	40% {
+		transform: translateY(7px) rotate(0.6deg);
+	}
+}
+
+/* ---------- The dragonfly with the stamp ---------- */
+/* It brings the stamp from the left (1.15s), lets go of it right on its place, and flies off. */
+.courier-bring {
+	animation: courier-in 1.15s cubic-bezier(0.35, 0.4, 0.35, 1);
+}
+@keyframes courier-in {
+	from {
+		transform: translate(calc(-50vw - var(--env-w) * 0.6), calc(var(--env-w) * -0.48)) rotate(12deg);
+	}
+	55% {
+		transform: translate(calc(var(--env-w) * -0.29), calc(var(--env-w) * -0.16)) rotate(5deg);
+	}
+}
+.courier-stamped {
+	opacity: 0;
+	animation: courier-away 1.4s cubic-bezier(0.5, 0, 0.8, 0.6) 0.3s backwards;
+}
+@keyframes courier-away {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 1;
+		transform: translate(60vw, -70vh) rotate(-24deg);
+	}
+}
+/* When the name is not on the list it stays beside the envelope, facing it, or over its corner where the screen is narrow. */
+.courier-lost {
+	transform: translate(200%, -6px);
+	animation: courier-wait 1.5s cubic-bezier(0.3, 0.5, 0.35, 1);
+}
+@media (width < 64rem) {
+	.courier-lost {
+		transform: translate(4%, -104%);
+	}
+}
+@keyframes courier-wait {
+	from {
+		transform: translate(55vw, -50vh) rotate(-14deg);
+	}
+}
+.courier-lost .courier-art {
+	left: 5.7%;
+	scale: -1 1;
+}
+.courier-lost .courier-hover {
+	animation: hover-there 2.2s ease-in-out infinite alternate;
+}
+@keyframes hover-there {
+	from {
+		transform: translateY(-5px) rotate(-2deg);
+	}
+	to {
+		transform: translateY(6px) rotate(2deg);
+	}
+}
+.courier-words {
+	width: 170px;
+	margin-inline: calc(50% - 85px);
+	text-align: center;
+	animation: write 0.9s ease-in-out 1.3s backwards;
 }
 
 /* ---------- Flowers behind the envelope ---------- */
@@ -692,6 +883,9 @@ html:has(.s-unfold) {
 }
 .hero.in .marker {
 	animation: highlight 0.9s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--reveal-delay, 0s) + 0.5s) both;
+}
+.hello-marker {
+	animation: highlight 0.9s cubic-bezier(0.5, 0, 0.2, 1) 0.6s backwards;
 }
 @keyframes highlight {
 	from {

@@ -14,10 +14,30 @@
   },
   "loader": {
     "note": "you're invited",
-    "waiting": ["picking flowers for you…", "writing your name on the envelope…", "warming the wax for the seal…"],
+    "waiting": ["picking flowers for you…", "choosing a stamp for your envelope…", "warming the wax for the seal…"],
     "ready": "your invitation is here, press the seal to open it",
     "caption": "sealed with love, opening your invitation",
-    "nudge": { "mouse": "click anywhere to plant a flower", "touch": "tap anywhere to plant a flower" }
+    "nudge": { "mouse": "click anywhere to plant a flower", "touch": "tap anywhere to plant a flower" },
+    "address": {
+      "from": "from Jerald & Regine",
+      "to": "to",
+      "placeholder": "your full name",
+      "both": "your first and last name, please",
+      "postmark": "Quiapo · Manila · San Sebastian",
+      "ask": "who is this invitation for?",
+      "find": "Find my invitation",
+      "skip": "open it without a name",
+      "looking": "looking for your name…",
+      "found": "we found you! {seats} saved for you",
+      "invited": "you're invited",
+      "change": "not you? change the name",
+      "lost": "we can't find that name yet",
+      "spelling": "is this how it's spelled?",
+      "help": "Try your full name, the way we'd write it on an envelope.",
+      "again": "Try another name",
+      "browse": "just look around",
+      "keep": "we'll keep your stamp safe"
+    }
   },
   "hero": {
     "eyebrow": "Together with their families",

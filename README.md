@@ -32,7 +32,13 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `rsvp.json`      | Reply deadline, where replies are sent, the thank-you and the ticket                                          |
 | `guests.json`    | Invited guests and how many seats each may reserve                                                            |
 
-The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait. Those flowers bloom again at the end of the page, under the words in `"garden"`, where `{count}` becomes how many there are.
+### The opening screen
+
+Guests write their name on the envelope, and the site looks it up in `guests.json`. When the name is there, a stamp and a postmark land on the envelope, it says how many seats are saved, and the RSVP further down already greets them by name. When it is not, the page never says they are not invited, only that it can't find the name yet; they can try again or just look around. Guests may also open the envelope without a name.
+
+The words for this are under `"loader"` in `site.json`, those about the name under `"address"`. In `"found"`, `{seats}` becomes "a seat" or "4 seats". `"postmark"` is the text around the postmark.
+
+The handwritten lines below the envelope are there too: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait. Those flowers bloom again at the end of the page, under the words in `"garden"`, where `{count}` becomes how many there are.
 
 ### Date and time
 
@@ -63,7 +69,7 @@ Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draw
 
 Only names in `guests.json` can reply. Each guest has a full `name` and the most `seats` they may reserve, counting themselves.
 
-Replying takes two steps. First the guest writes their name and presses "Find my invitation". Once it is found, the form greets them by the name as it is written in `guests.json`, says how many seats are saved, and offers "Not you?" to go back. Then it asks the rest. When a guest who has more than one seat accepts, the form shows a seat counter and a full-name field for each extra person.
+Replying takes two steps. First the guest writes their name and presses "Find my invitation"; a guest who was found on the opening screen skips this. Once the name is found, the form greets them by the name as it is written in `guests.json`, says how many seats are saved, and offers "Not you?" to go back. Then it asks the rest. When a guest who has more than one seat accepts, the form shows a seat counter and a full-name field for each extra person.
 
 Names match loosely: case, accents, punctuation, middle initials and suffixes such as "Jr." are ignored, and two names count as the same person when the surname matches and at least one given name does. So "John Doe" on the list accepts "John D. Doe", "john allan doe" and "Allan John Doe". Surnames with "de", "dela", "van" and similar stay whole, so "Jose Dela Cruz" also accepts "Jose DelaCruz" but not "Jose Cruz".
 

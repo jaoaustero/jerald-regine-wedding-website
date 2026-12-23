@@ -14,15 +14,18 @@ type Props = {
 /**
  * The page frame: a stack of paper sheets between a header and a footer. It
  * clips sideways overflow without creating a scroll box, so the sheets can stick.
+ * While something lies over the page, nothing on it can be reached with the keyboard.
  */
 export function InvitationTemplate({ overlay, header, children, footer }: Props) {
 	return (
 		<div className="relative overflow-clip">
 			<SvgDefs />
 			{overlay}
-			{header}
-			<main className="contents">{children}</main>
-			{footer}
+			<div className="contents" inert={!!overlay}>
+				{header}
+				<main className="contents">{children}</main>
+				{footer}
+			</div>
 		</div>
 	)
 }

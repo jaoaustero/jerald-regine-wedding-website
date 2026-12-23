@@ -11,3 +11,10 @@ export type Guest = { name: string; seats: number }
 export function findGuest(fullName: string): Guest | undefined {
 	return guests.guests.find((guest) => sameName(guest.name, fullName))
 }
+
+/**
+ * Says how many seats are saved for a guest, such as "a seat" or "4 seats".
+ */
+export function seatsSaved({ seats }: Guest): string {
+	return seats === 1 ? 'a seat' : `${seats} seats`
+}

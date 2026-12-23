@@ -8,6 +8,9 @@ export type Planted = FlowerLook & { id: string; x: number; y: number; turn: num
 /** The garden keeps only its newest flowers, so the screen stays light. */
 const MOST = 40
 
+/** Where a press does something else already, so no flower is planted. */
+const TAKEN = 'button, input, label'
+
 /** At the end of the page the flowers open from left to right. This is how long that takes, in seconds. */
 const WAVE = 1.2
 
@@ -21,8 +24,8 @@ export function useGarden() {
 	const { sow } = useFlowerbed()
 	/** Plants a flower where the guest pressed, here and at the end of the page. */
 	const plant = useCallback(
-		({ button, pointerId, timeStamp, clientX, clientY }: PointerEvent) => {
-			if (button !== 0) return
+		({ button, pointerId, timeStamp, clientX, clientY, target }: PointerEvent) => {
+			if (button !== 0 || (target as Element).closest(TAKEN)) return
 			const look = pickLook()
 			const across = clientX / window.innerWidth
 			setFlowers((planted) => [

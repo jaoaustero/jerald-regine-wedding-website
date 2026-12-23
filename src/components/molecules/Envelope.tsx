@@ -1,14 +1,11 @@
 import type { Ref } from 'react'
+import type { Address } from '../../hooks/useAddress'
 import { useSettle } from '../../hooks/useSettle'
-import { Bloom } from '../atoms/Bloom'
 import { Butterfly } from '../atoms/Butterfly'
-import { CoupleNames } from '../atoms/CoupleNames'
-import { EnvelopeFlap } from '../atoms/EnvelopeFlap'
-import { EnvelopePocket } from '../atoms/EnvelopePocket'
-import { Lining } from '../atoms/Lining'
-import { SealSparkles } from '../atoms/SealSparkles'
+import { AddressSide, type AddressSideText } from './AddressSide'
 import { Bouquet } from './Bouquet'
-import { WaxSeal } from './WaxSeal'
+import { SealSide } from './SealSide'
+import { StampCourier } from './StampCourier'
 
 /** The butterfly flutters in once loading passes this many percent, when the first flower is out. */
 const BUTTERFLY_AT = 55
@@ -17,6 +14,10 @@ type Props = {
 	couple: { first: string; second: string; monogram: string }
 	/** Handwritten line on the letter inside. */
 	note: string
+	/** Who the envelope is for, and what is happening to it. */
+	address: Address
+	/** What is written on the front of the envelope, and what the dragonfly says. */
+	text: AddressSideText & { keep: string }
 	/** Loading progress from 0 to 100; fills the seal's ring, grows the flowers and calls the butterfly in. */
 	pct: number
 	/** Whether the envelope has stopped floating, which it must before it opens. */
@@ -28,42 +29,21 @@ type Props = {
 }
 
 /**
- * The letter tucked inside the envelope. On phones the names get the same room,
- * relative to their size, as in the hero title (54px), so both wrap alike.
+ * An envelope with flowers tucked behind it and a butterfly for company. It shows its front first,
+ * where the guest writes their name, then turns over to the wax seal that opens it.
  */
-function EnvelopeNote({ couple, note, letterRef }: Pick<Props, 'couple' | 'note' | 'letterRef'>) {
-	return (
-		<div
-			ref={letterRef}
-			className="note absolute inset-[6%] z-[2] flex flex-col items-center gap-0.5 rounded-[3px] bg-paper pt-[6%] shadow-[0_0_0_1px_rgba(47,58,51,.08)]"
-		>
-			<p className="note-extra m-0 font-hand text-[22px] leading-tight text-rose">{note}</p>
-			<p className="m-0 flex flex-wrap justify-center gap-x-[.22em] font-serif text-[26px] leading-[1.1] max-sm:max-w-[calc((100vw-48px)*26/54)]">
-				<CoupleNames first={couple.first} second={couple.second} />
-			</p>
-			<Bloom className="note-extra size-[26px]" />
-		</div>
-	)
-}
-
-/**
- * A sealed envelope with flowers tucked behind it and a butterfly for company. Its
- * parts carry the classes the opening animation moves: the seal lifts, the flap
- * opens, the letter rises, the envelope and its flowers drop away.
- */
-export function Envelope({ couple, note, pct, settled, letterRef, onOpen }: Props) {
+export function Envelope({ couple, note, address, text, pct, settled, letterRef, onOpen }: Props) {
 	const envRef = useSettle<HTMLDivElement>(settled)
+	const { step } = address
+	const monogram = couple.monogram.replace('&', ' & ')
 	return (
-		<div ref={envRef} className="env relative aspect-[3/2]" style={{ perspective: 1400 }}>
+		<div ref={envRef} className="env relative aspect-[3/2]">
 			<Bouquet pct={pct} />
-			<div className="envp absolute inset-0 overflow-hidden rounded-md bg-[#E6DAC6] shadow-[0_30px_44px_-22px_rgba(47,58,51,.4)]">
-				<Lining box="0 0 300 200" d="M0 0 H300 V200 H0 Z" />
+			<div className={`sides absolute inset-0 ${step === 'turned' ? 'turned' : ''} ${step === 'stamped' ? 'stamped' : ''}`}>
+				<AddressSide address={address} text={text} monogram={monogram} />
+				<SealSide couple={couple} note={note} pct={pct} letterRef={letterRef} onOpen={onOpen} />
 			</div>
-			<EnvelopeNote couple={couple} note={note} letterRef={letterRef} />
-			<EnvelopePocket />
-			<EnvelopeFlap />
-			<WaxSeal monogram={couple.monogram} pct={pct} label={`Open the invitation from ${couple.first} and ${couple.second}`} onOpen={onOpen} />
-			<SealSparkles />
+			<StampCourier step={step} monogram={monogram} keep={text.keep} />
 			<Butterfly here={pct >= BUTTERFLY_AT} />
 		</div>
 	)

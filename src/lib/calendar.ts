@@ -62,10 +62,22 @@ export function calendarFile(): string {
 }
 
 /**
+ * Writes part of the wedding's date, as it is in Manila.
+ */
+function write(options: Intl.DateTimeFormatOptions): string {
+	return new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'Asia/Manila' }).format(new Date(starts))
+}
+
+/**
  * Writes out the day of the wedding, such as "Wednesday, 8 September 2027".
  */
 export function weddingDay(): string {
-	/** Writes part of the date, as it is in Manila. */
-	const write = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'Asia/Manila' }).format(new Date(starts))
 	return `${write({ weekday: 'long' })}, ${write({ day: 'numeric', month: 'long', year: 'numeric' })}`
+}
+
+/**
+ * Writes the wedding's date for a postmark: "8 Sept", with "2027" below it.
+ */
+export function postmarkDate(): { day: string; year: string } {
+	return { day: write({ day: 'numeric', month: 'short' }), year: write({ year: 'numeric' }) }
 }

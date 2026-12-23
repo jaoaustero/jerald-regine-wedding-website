@@ -13,8 +13,6 @@ const MAILED = { title: 'almost there', body: `Your reply is ready in your email
 
 type Props = {
 	guest: Guest
-	/** Goes back to the name step. */
-	onForget: () => void
 	/** Called with the reply once it is sent. */
 	onSent: (reply: Reply) => void
 }
@@ -22,12 +20,12 @@ type Props = {
 /**
  * Everything on the card after the guest's name is found: a greeting and the reply form.
  */
-export function RsvpReply({ guest, onForget, onSent }: Props) {
+export function RsvpReply({ guest, onSent }: Props) {
 	const form = useRsvpForm(guest, onSent)
 	if (form.status === 'mailed') return <RsvpThanks {...MAILED} coming={form.reply.answer === 'yes'} onEdit={form.edit} />
 	return (
 		<>
-			<GuestGreeting guest={guest} onForget={onForget} />
+			<GuestGreeting guest={guest} />
 			<RsvpForm form={form} />
 		</>
 	)

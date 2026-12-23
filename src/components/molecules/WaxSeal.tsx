@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useFontReady } from '../../hooks/useFontReady'
 import { Wax } from '../atoms/Wax'
 
@@ -22,14 +23,20 @@ type Props = {
 export function WaxSeal({ monogram, pct, label, onOpen }: Props) {
 	const pressed = useFontReady(MONOGRAM_FONT)
 	const ready = !!onOpen
+	const ref = useRef<HTMLButtonElement>(null)
+
+	// The field guests wrote their name in is out of sight by now, so those on a keyboard go on from here.
+	useEffect(() => {
+		if (ready && document.activeElement === document.body) ref.current?.focus({ preventScroll: true })
+	}, [ready])
+
 	return (
 		<button
+			ref={ref}
 			type="button"
 			aria-label={label}
 			disabled={!ready}
 			onClick={onOpen}
-			// Keeps the press from also planting a flower on the screen behind.
-			onPointerDown={(e) => e.stopPropagation()}
 			className={`seal absolute top-[60%] left-1/2 z-[5] aspect-square w-[24%] rounded-full border-0 bg-transparent p-0 disabled:cursor-[inherit] ${ready ? 'seal-ready cursor-pointer' : ''}`}
 		>
 			<svg aria-hidden="true" viewBox="0 0 100 100" className="absolute -inset-[16%] size-[132%] -rotate-90">
