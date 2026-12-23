@@ -992,6 +992,127 @@ html:has(.s-unfold) {
 	}
 }
 
+/* ---------- The dragonfly cursor ---------- */
+/* useDragonfly tells it where the mouse is (--x, --y) and marks it: [data-on] while it shows,
+   [data-flying] while the mouse moves, [data-left] when it faces left, --pitch for climbs and
+   dives, [data-near] over something that can be pressed and [data-down] while pressing. */
+
+/* The usual cursor makes way for it everywhere but in text boxes. */
+.has-dragonfly,
+.has-dragonfly :not(input, textarea) {
+	cursor: none !important;
+}
+/* Its layer starts at the top left of the screen, above everything. The rest undoes how
+   browsers style a popover. */
+.dragonfly {
+	position: fixed;
+	inset: 0 auto auto 0;
+	width: 0;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	background: none;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+.dragonfly[data-on] {
+	opacity: 1;
+}
+.dragonfly-body,
+.dragonfly-turn,
+.dragonfly-pitch,
+.dragonfly-art {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+/* The dragonfly itself sits at the mouse, with the tip of its nose on the spot. */
+.dragonfly-body {
+	translate: var(--x, 0) var(--y, 0);
+	will-change: translate;
+}
+/* The sparkles it sheds stay where they fell. sparkleTrail sends each one out from the corner. */
+.dragonfly-spark {
+	position: absolute;
+	top: -8px;
+	left: -8px;
+	width: 16px;
+	height: 16px;
+	overflow: visible;
+	opacity: 0;
+}
+/* It turns round about its nose, swinging its tail towards us on the way. */
+.dragonfly-turn {
+	transform-origin: 0 0;
+	transform: perspective(240px) rotateY(0deg);
+	transition: transform 0.45s cubic-bezier(0.45, 0, 0.25, 1.2);
+}
+.dragonfly[data-left] .dragonfly-turn {
+	transform: perspective(240px) rotateY(180deg);
+}
+.dragonfly-pitch {
+	transform-origin: 0 0;
+	rotate: var(--pitch, 0deg);
+	transition:
+		rotate 0.3s cubic-bezier(0.3, 1.3, 0.5, 1),
+		scale 0.15s;
+}
+.dragonfly[data-down] .dragonfly-pitch {
+	scale: 0.86;
+}
+/* The drawing's nose is 40 of 46 across and 24 of 36 down. */
+.dragonfly-art {
+	width: 52px;
+	translate: -86.96% -66.67%;
+	overflow: visible;
+}
+/* At rest the wings lie folded back. In flight they open out and beat. */
+.dragonfly-wing {
+	transform: rotate(var(--folded));
+	transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.dragonfly[data-flying] .dragonfly-wing {
+	transform: rotate(var(--spread));
+	transition-duration: 0.18s;
+}
+.dragonfly[data-flying] .dragonfly-beat {
+	animation: dragonfly-beat 0.075s ease-in-out infinite alternate;
+}
+@keyframes dragonfly-beat {
+	to {
+		transform: scaleY(-0.45);
+	}
+}
+/* The circle draws itself around the spot when there is something to press. */
+.dragonfly-ring {
+	position: absolute;
+	top: -14px;
+	left: -14px;
+	width: 28px;
+	height: 28px;
+	overflow: visible;
+	transition: scale 0.15s;
+}
+.dragonfly-ring path {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	opacity: 0;
+	transition:
+		stroke-dashoffset 0.3s ease,
+		opacity 0.1s 0.2s;
+}
+.dragonfly[data-near] .dragonfly-ring path {
+	stroke-dashoffset: 0;
+	opacity: 1;
+	transition-delay: 0s;
+}
+.dragonfly[data-down] .dragonfly-ring {
+	scale: 0.78;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	* {
 		animation: none !important;

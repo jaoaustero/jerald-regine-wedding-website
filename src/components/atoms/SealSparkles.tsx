@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 
-const SPARKLE = 'M0 -10 C 0.6 -3.5, 3.5 -0.6, 10 0 C 3.5 0.6, 0.6 3.5, 0 10 C -0.6 3.5, -3.5 0.6, -10 0 C -3.5 -0.6, -0.6 -3.5, 0 -10 Z'
+/** A four-point star around 0,0. */
+export const SPARKLE = 'M0 -10 C 0.6 -3.5, 3.5 -0.6, 10 0 C 3.5 0.6, 0.6 3.5, 0 10 C -0.6 3.5, -3.5 0.6, -10 0 C -3.5 -0.6, -0.6 -3.5, 0 -10 Z'
 const HEART = 'M0 8 C -9 1, -8 -7, -3.5 -7 C -1 -7, 0 -4.5, 0 -3.5 C 0 -4.5, 1 -7, 3.5 -7 C 8 -7, 9 1, 0 8 Z'
 
 /** Each piece: how far it flies across (x) and down (y) and how big it is, all in envelope widths, and its look. */
