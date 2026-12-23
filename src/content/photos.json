@@ -2,27 +2,81 @@
   "kicker": "before the big day",
   "title": "Our prenup photos",
   "hint": "Drag the photos around, tap one to see it up close, and try picking up the little things",
-  "nudge": { "mouse": "hover me, then click!", "touch": "tap me!" },
+  "nudge": {
+    "mouse": "hover me, then click!",
+    "touch": "tap me!"
+  },
   "tidy": "put them back neatly",
+  "back": {
+    "signoff": "love, J & R",
+    "turn": "turn it over",
+    "front": "see the photo"
+  },
   "photos": [
-    { "src": "/photos/prenup/web/SHA08621.webp", "caption": "us, always", "alt": "Jerald and Regine at the top of a wide stairway under a blue sky" },
+    {
+      "src": "/photos/prenup/web/SHA08621.webp",
+      "caption": "us, always",
+      "alt": "Jerald and Regine at the top of a wide stairway under a blue sky",
+      "when": "[MONTH, YEAR]",
+      "note": "the top of a wide stairway, under a blue sky. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
     {
       "src": "/photos/prenup/web/DSC01411.webp",
       "caption": "golden hour",
       "alt": "Jerald and Regine resting on a bench beside a sparkling lake",
-      "focus": "15% 50%"
+      "focus": "15% 50%",
+      "when": "[MONTH, YEAR]",
+      "note": "the two of us, resting on a bench beside a sparkling lake. [WHAT YOU REMEMBER ABOUT THAT DAY]"
     },
-    { "src": "/photos/prenup/web/SHA08724.webp", "caption": "that laugh", "alt": "Jerald and Regine walking arm in arm down a city street at night" },
-    { "src": "/photos/prenup/web/DSCF9277.webp", "caption": "our favorite", "alt": "Jerald and Regine picking fruit at a night market stall" },
-    { "src": "/photos/prenup/web/DSC01794.webp", "caption": "hold my hand", "alt": "Jerald and Regine walking hand in hand into the sunlight" },
-    { "src": "/photos/prenup/web/DSCF8430.webp", "caption": "forever starts here", "alt": "Jerald and Regine passing a terracotta wall on a quiet street" },
-    { "src": "/photos/prenup/web/SHA08450.webp", "caption": "say cheese", "alt": "Jerald and Regine sharing a drink in a garden, seen through a cafe window" },
-    { "src": "/photos/prenup/web/DSC02141.webp", "caption": "my person", "alt": "Jerald and Regine face to face among bright city lights" },
+    {
+      "src": "/photos/prenup/web/SHA08724.webp",
+      "caption": "that laugh",
+      "alt": "Jerald and Regine walking arm in arm down a city street at night",
+      "when": "[MONTH, YEAR]",
+      "note": "arm in arm, down a city street at night. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
+    {
+      "src": "/photos/prenup/web/DSCF9277.webp",
+      "caption": "our favorite",
+      "alt": "Jerald and Regine picking fruit at a night market stall",
+      "when": "[MONTH, YEAR]",
+      "note": "picking fruit at a night market stall. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
+    {
+      "src": "/photos/prenup/web/DSC01794.webp",
+      "caption": "hold my hand",
+      "alt": "Jerald and Regine walking hand in hand into the sunlight",
+      "when": "[MONTH, YEAR]",
+      "note": "walking hand in hand, straight into the sunlight. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
+    {
+      "src": "/photos/prenup/web/DSCF8430.webp",
+      "caption": "forever starts here",
+      "alt": "Jerald and Regine passing a terracotta wall on a quiet street",
+      "when": "[MONTH, YEAR]",
+      "note": "a quiet street, a terracotta wall and us. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
+    {
+      "src": "/photos/prenup/web/SHA08450.webp",
+      "caption": "say cheese",
+      "alt": "Jerald and Regine sharing a drink in a garden, seen through a cafe window",
+      "when": "[MONTH, YEAR]",
+      "note": "sharing a drink in a garden, seen through a cafe window. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
+    {
+      "src": "/photos/prenup/web/DSC02141.webp",
+      "caption": "my person",
+      "alt": "Jerald and Regine face to face among bright city lights",
+      "when": "[MONTH, YEAR]",
+      "note": "face to face, among bright city lights. [WHAT YOU REMEMBER ABOUT THAT DAY]"
+    },
     {
       "src": "/photos/prenup/web/DSC01596.webp",
       "caption": "just us two",
       "alt": "Black and white portrait of Jerald and Regine side by side",
-      "focus": "50% 0%"
+      "focus": "50% 0%",
+      "when": "[MONTH, YEAR]",
+      "note": "side by side, in black and white. [WHAT YOU REMEMBER ABOUT THAT DAY]"
     }
   ]
 }

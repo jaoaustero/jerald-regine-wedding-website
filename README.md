@@ -23,7 +23,7 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | File             | What it holds                                                                                        |
 | ---------------- | ---------------------------------------------------------------------------------------------------- |
 | `site.json`      | Names, monogram, hero wording, date, venue, when the wedding starts, the letter, menu labels, footer |
-| `photos.json`    | Prenup photos and captions                                                                           |
+| `photos.json`    | Prenup photos, captions and the notes on the back                                                    |
 | `location.json`  | Church and reception: names, addresses, times, Google Maps links, travel time                        |
 | `schedule.json`  | Time and title of each part of the day                                                               |
 | `entourage.json` | The couple's full names and every entourage group                                                    |
@@ -48,6 +48,8 @@ Put image files in `public/photos/`, `public/venues/` and `public/attire/`, then
 cwebp -q 80 -resize 840 0 photo.jpg -o web/photo.webp    # portrait
 cwebp -q 80 -resize 0 1050 photo.jpg -o web/photo.webp   # landscape
 ```
+
+Guests can turn a prenup photo over once they have opened it. `"when"` and `"note"` are what they read on the back; a note of up to 200 letters or so looks best. A photo without a `"note"` cannot be turned over.
 
 Photos are cropped to 4:5. Add `"focus": "50% 0%"` to a prenup photo to choose which part stays in view (left to right, then top to bottom).
 

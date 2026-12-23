@@ -1,13 +1,14 @@
 /**
  * A postmark: a ringed monogram with wavy cancellation lines.
  * @param monogram The letters inside the ring.
+ * @param size Width class.
  */
-export function Postmark({ monogram }: { monogram: string }) {
+export function Postmark({ monogram, size = 'w-[clamp(84px,24vw,132px)]' }: { monogram: string; size?: string }) {
 	return (
 		<svg
 			aria-hidden="true"
 			viewBox="0 0 150 80"
-			className="pointer-events-none absolute top-2.5 right-2 w-[clamp(84px,24vw,132px)] rotate-[8deg] opacity-75"
+			className={`pointer-events-none absolute top-2.5 right-2 rotate-[8deg] opacity-75 ${size}`}
 			fill="none"
 			stroke="#B4536B"
 			strokeWidth="1.6"

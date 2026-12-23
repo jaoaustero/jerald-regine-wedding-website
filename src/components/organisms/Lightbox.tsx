@@ -1,26 +1,29 @@
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from 'react'
 import { useScrollLock } from '../../hooks/useScrollLock'
-import { cycle, TAPE_COLORS, TINTS } from '../../lib/palette'
+import { cycle, TAPE_COLORS } from '../../lib/palette'
 import { ArrowIcon } from '../atoms/ArrowIcon'
-import { Doodle } from '../atoms/Doodle'
-import { Polaroid } from '../molecules/Polaroid'
+import { LargePhoto, type LargePhotoSpec } from '../molecules/LargePhoto'
+import { TurningPhoto, type TurnText } from '../molecules/TurningPhoto'
 
 const ARROW =
 	'absolute top-1/2 z-[2] -mt-[26px] flex size-[52px] items-center justify-center rounded-full border-0 bg-card shadow-[0_8px_18px_-10px_rgba(47,58,51,.6)]'
 
 type Props = {
-	photos: { src: string; alt: string; caption: string; focus?: string }[]
+	photos: LargePhotoSpec[]
 	/** Which photo is showing. */
 	index: number
 	onClose: () => void
 	/** Called with -1 or 1 to move through the photos. */
 	onStep: (by: number) => void
+	/** Words for the back of the photos. Without them, or without a note, a photo cannot be turned over. */
+	turnText?: TurnText
 }
 
 /**
  * One photo shown large in a dialog, with tape on top and arrows to move through the set.
+ * A photo with a note can be turned over to read it.
  */
-export function Lightbox({ photos, index, onClose, onStep }: Props) {
+export function Lightbox({ photos, index, onClose, onStep, turnText }: Props) {
 	const ref = useRef<HTMLDialogElement>(null)
 	const photo = photos[index]
 	useScrollLock(true)
@@ -46,16 +49,17 @@ export function Lightbox({ photos, index, onClose, onStep }: Props) {
 			<button type="button" aria-label="Next photo" onClick={() => onStep(1)} className={`${ARROW} right-[max(8px,50%-300px)]`}>
 				<ArrowIcon flip />
 			</button>
-			<Polaroid
-				key={index}
-				{...photo}
-				tint={cycle(TINTS, index)}
-				tape={{ width: 140, color: cycle(TAPE_COLORS, index), rotate: -3 }}
-				captionClass="text-[26px]"
-				className="lightbox-card z-[1] w-[min(420px,84vw,62svh)] -rotate-[1.5deg] px-3 pt-3 pb-2 shadow-[0_30px_60px_-20px_rgba(47,58,51,.6)]"
-			>
-				<Doodle index={index} drawn />
-			</Polaroid>
+			{turnText && photo.note ? (
+				<TurningPhoto key={index} photo={photo} index={index} count={photos.length} text={turnText} />
+			) : (
+				<LargePhoto
+					key={index}
+					photo={photo}
+					index={index}
+					tape={{ width: 140, color: cycle(TAPE_COLORS, index), rotate: -3 }}
+					className="lightbox-card z-[1] w-[min(420px,84vw,62svh)] -rotate-[1.5deg]"
+				/>
+			)}
 			<button type="button" onClick={onClose} className="absolute top-4 right-4 z-[2] min-h-11 rounded-full border-0 bg-card px-5 font-hand text-[22px]">
 				close
 			</button>

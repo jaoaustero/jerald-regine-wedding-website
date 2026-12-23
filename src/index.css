@@ -957,6 +957,72 @@ html:has(.s-unfold) {
 	animation: fadein 0.3s ease;
 }
 
+/* ---------- Photos that turn over ---------- */
+/* --ear is the size of the folded corner, which grows a little under the mouse. */
+@property --ear {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 44px;
+}
+.turning {
+	perspective: 1500px;
+}
+.turning-card {
+	transform-style: preserve-3d;
+	transition:
+		transform 1s cubic-bezier(0.45, 0, 0.2, 1.05),
+		--ear 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.turning:hover .turning-card {
+	--ear: 60px;
+}
+.turning-card.over {
+	transform: rotateY(180deg);
+}
+.turning-side,
+.turning-back {
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+.turning-back {
+	position: absolute;
+	inset: 0;
+	transform: rotateY(180deg);
+}
+/* The corner that is folded over is cut out of the frame. 0.707 turns its side into its height. */
+.turning-front {
+	background: linear-gradient(-45deg, transparent calc(var(--ear) * 0.707), var(--color-card) calc(var(--ear) * 0.707 + 0.5px));
+}
+.dog-ear {
+	width: var(--ear);
+	height: var(--ear);
+}
+/* Each word is written once the one before it is. WrittenNote sets --turn, --pace and --line. */
+.written {
+	background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1.2px), rgb(47 58 51 / 0.18) calc(var(--line) - 1.2px) var(--line));
+}
+.written [aria-hidden] {
+	display: inline-block;
+	margin-right: 0.24em;
+}
+.over .written [aria-hidden] {
+	animation: write-word 0.4s ease-in-out calc(0.55s + var(--turn) * var(--pace)) backwards;
+}
+@keyframes write-word {
+	from {
+		clip-path: inset(-20% 100% -20% -0.2em);
+	}
+	to {
+		clip-path: inset(-20% -0.4em -20% -0.2em);
+	}
+}
+.over .signoff {
+	animation: write 0.7s ease-in-out 2.4s both;
+}
+.over .ink path {
+	transition-delay: 3s;
+}
+
 /* ---------- Pen strokes that draw themselves ---------- */
 .ink path {
 	stroke-dasharray: 600;

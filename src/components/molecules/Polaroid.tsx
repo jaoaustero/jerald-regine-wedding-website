@@ -12,7 +12,8 @@ type Props = {
 	tint: string
 	/** Aspect ratio class for the picture. */
 	ratio?: string
-	tape: { width?: number; color: string; rotate: number }
+	/** Leave out for a photo that is held up some other way. */
+	tape?: { width?: number; color: string; rotate: number }
 	/** Size classes for the caption. */
 	captionClass?: string
 	className?: string
@@ -22,7 +23,7 @@ type Props = {
 }
 
 /**
- * A photo in a white frame with a handwritten caption, held up by a strip of tape.
+ * A photo in a white frame with a handwritten caption, usually held up by a strip of tape.
  */
 export function Polaroid({
 	src,
@@ -39,7 +40,7 @@ export function Polaroid({
 }: Props) {
 	return (
 		<figure className={`relative m-0 bg-card text-center ${className}`} style={style}>
-			<Tape {...tape} />
+			{tape && <Tape {...tape} />}
 			<Picture src={src} alt={alt} tint={tint} focus={focus} className={ratio} />
 			<figcaption className={`pt-1.5 font-hand leading-tight ${captionClass}`}>{caption}</figcaption>
 			{children}
