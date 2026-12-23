@@ -1,0 +1,10 @@
+{
+  "guests": [
+    { "name": "John Doe", "seats": 2 },
+    { "name": "Maria Clara Santos", "seats": 4 },
+    { "name": "Jose Dela Cruz Jr.", "seats": 1 },
+    { "name": "Ana Reyes", "seats": 3 },
+    { "name": "Mark Anthony Villanueva", "seats": 2 },
+    { "name": "Patricia Ann Gómez", "seats": 6 }
+  ]
+}

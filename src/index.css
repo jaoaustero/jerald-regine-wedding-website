@@ -1122,3 +1122,9 @@ html:has(.s-unfold) {
 		visibility: hidden;
 	}
 }
+
+/* ---------- RSVP steps ---------- */
+/* Each step of the reply slides in as it replaces the last. */
+.step-in {
+	animation: up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}

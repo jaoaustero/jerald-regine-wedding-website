@@ -1,29 +1,18 @@
-import { rsvp, site } from '../../content'
-import { useRsvpForm } from '../../hooks/useRsvpForm'
+import { rsvp } from '../../content'
+import { useGuestLookup } from '../../hooks/useGuestLookup'
 import { TAPE_COLORS } from '../../lib/palette'
 import { Sprig } from '../atoms/Sprig'
 import { Tape } from '../atoms/Tape'
 import { Sheet } from '../molecules/Sheet'
-import { RsvpForm } from './RsvpForm'
-import { RsvpThanks } from './RsvpThanks'
+import { RsvpLookup } from './RsvpLookup'
+import { RsvpReply } from './RsvpReply'
 
 /**
- * The words shown after a reply: a plain thank-you, or a nudge to press send
- * when the reply was handed to the guest's email app.
- * @param mailed Whether the reply went to the email app.
- */
-function thanksText(mailed: boolean) {
-	if (!mailed) return rsvp.thanks
-	const { first, second } = site.couple
-	return { title: 'almost there', body: `Your reply is ready in your email app. Press send there and it will reach ${first} and ${second}.` }
-}
-
-/**
- * The RSVP section: a taped paper card holding the reply form.
+ * The RSVP section: a taped paper card that first finds the guest's invitation by name,
+ * then holds their reply form.
  */
 export function Rsvp() {
-	const form = useRsvpForm()
-	const done = form.status === 'sent' || form.status === 'mailed'
+	const lookup = useGuestLookup()
 	return (
 		<Sheet id="rsvp" titled tone="paper" seed={18} className="flex flex-col items-center px-5 py-[120px]">
 			<Sprig className="top-[120px] left-[max(-20px,6vw-60px)] w-[clamp(90px,13vw,190px)]" />
@@ -37,7 +26,7 @@ export function Rsvp() {
 						{rsvp.title}
 					</h2>
 				</header>
-				{done ? <RsvpThanks {...thanksText(form.status === 'mailed')} onEdit={form.edit} /> : <RsvpForm form={form} />}
+				{lookup.guest ? <RsvpReply guest={lookup.guest} onForget={lookup.forget} /> : <RsvpLookup lookup={lookup} />}
 			</div>
 		</Sheet>
 	)

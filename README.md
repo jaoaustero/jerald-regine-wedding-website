@@ -29,7 +29,8 @@ Edit the files in `src/content/`. Text in `[SQUARE BRACKETS]` is a placeholder w
 | `entourage.json` | The couple's full names and every entourage group                             |
 | `attire.json`    | Colour palette, outfit photos and dress notes                                 |
 | `gifts.json`     | Gift guide wording and optional bank or e-wallet details                      |
-| `rsvp.json`      | Reply deadline, seat limit and where replies are sent                         |
+| `rsvp.json`      | Reply deadline and where replies are sent                                     |
+| `guests.json`    | Invited guests and how many seats each may reserve                            |
 
 The handwritten lines on the opening screen are under `"loader"` in `site.json`: the `"waiting"` lines take turns while the site loads, `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait.
 
@@ -48,11 +49,21 @@ Photos are cropped to 4:5. Add `"focus": "50% 0%"` to a prenup photo to choose w
 
 Each entry in `rows` is one row on the page. `columns` is 2 or 3, `divider` draws a hand-drawn line under the row, and each group has a `role` and a list of `names`. Add or remove names and groups freely.
 
+### Guest list
+
+Only names in `guests.json` can reply. Each guest has a full `name` and the most `seats` they may reserve, counting themselves.
+
+Replying takes two steps. First the guest writes their name and presses "Find my invitation". Once it is found, the form greets them by the name as it is written in `guests.json`, says how many seats are saved, and offers "Not you?" to go back. Then it asks the rest. When a guest who has more than one seat accepts, the form shows a seat counter and a full-name field for each extra person.
+
+Names match loosely: case, accents, punctuation, middle initials and suffixes such as "Jr." are ignored, and two names count as the same person when the surname matches and at least one given name does. So "John Doe" on the list accepts "John D. Doe", "john allan doe" and "Allan John Doe". Surnames with "de", "dela", "van" and similar stay whole, so "Jose Dela Cruz" also accepts "Jose DelaCruz" but not "Jose Cruz".
+
+The list ships with the page, so anyone who looks at the site's code can read it. Keep it to names and seat counts.
+
 ### RSVP replies
 
 The form does not send anywhere until `rsvp.json` says where:
 
-- `endpoint`: a form service URL that accepts a JSON `POST` (Formspree, Getform and similar). Each reply is sent as `name`, `email`, `guestOf`, `attending`, `seats` and `note`. Anything in `extraFields` is added to every reply, for services that need a key.
+- `endpoint`: a form service URL that accepts a JSON `POST` (Formspree, Getform and similar). Each reply is sent as `name` (as written in `guests.json`), `email`, `guestOf`, `attending`, `seats` (how many are coming), `seatsSaved` (the guest's seats in `guests.json`), `companions` (the other names) and `note`. Anything in `extraFields` is added to every reply, for services that need a key.
 - `fallbackEmail`: used when `endpoint` is empty. The guest's email app opens with the reply written out, addressed here.
 
 With both empty, the form tells the guest it is not connected yet.
