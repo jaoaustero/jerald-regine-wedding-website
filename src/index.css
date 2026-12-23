@@ -120,14 +120,6 @@ html:has(.s-unfold) {
 .s-out :is(.ldt, .plant-hint) {
 	opacity: 0;
 }
-/* The monogram is pressed into the wax once its font has loaded. */
-.monogram {
-	opacity: 0;
-	transition: opacity 0.5s;
-}
-.monogram.on {
-	opacity: 1;
-}
 /* The handwritten lines take turns: one fades, then the next is written in. */
 .caption-line {
 	opacity: 0;

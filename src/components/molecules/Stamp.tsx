@@ -8,7 +8,6 @@ type Props = {
 	letter: string
 	/** Tilt in degrees. */
 	rotate: number
-	monogram: string
 	/** Text of the Google Maps link. */
 	linkText: string
 }
@@ -16,14 +15,14 @@ type Props = {
 /**
  * A postage-stamp card with a venue's name, address and time.
  */
-export function Stamp({ place, letter, rotate, monogram, linkText }: Props) {
+export function Stamp({ place, letter, rotate, linkText }: Props) {
 	return (
 		<article
 			className="rise relative border-[9px] border-dotted border-[#EDF3EA] bg-card p-1.5 drop-shadow-[0_12px_12px_rgba(47,58,51,.16)]"
 			style={{ rotate: `${rotate}deg` }}
 		>
 			<div className="relative flex min-h-[210px] flex-col items-start gap-1.5 border-[1.3px] border-ink px-6 pt-[26px] pb-5 text-left">
-				<Postmark monogram={monogram} />
+				<Postmark />
 				<Eyebrow>
 					{letter} · {place.label}
 				</Eyebrow>

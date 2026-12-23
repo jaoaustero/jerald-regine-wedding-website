@@ -8,8 +8,6 @@ import { Wax } from '../atoms/Wax'
 
 type Props = {
 	flight: ReplyFlight
-	/** The letters on the seal. */
-	monogram: string
 	/** The reply card. */
 	children: ReactNode
 }
@@ -18,7 +16,7 @@ type Props = {
  * Holds the reply card. Once the reply is sent, the card folds into an envelope like the one the
  * site opened with, which gets a seal and leaves with the dragonfly.
  */
-export function ReplyParcel({ flight, monogram, children }: Props) {
+export function ReplyParcel({ flight, children }: Props) {
 	const flying = flight.stage === 'flying'
 	return (
 		<div ref={flight.cardRef} tabIndex={-1} inert={flying} style={flight.sizes} className={`w-full max-w-[620px] outline-none ${flying ? 'parcel' : ''}`}>
@@ -38,7 +36,7 @@ export function ReplyParcel({ flight, monogram, children }: Props) {
 					</div>
 					<div aria-hidden="true" data-flying className="mail z-[5]">
 						<div className="parcel-seal absolute top-[60%] left-[38%] aspect-square w-[24%] -translate-y-1/2">
-							<Wax monogram={monogram} />
+							<Wax />
 						</div>
 						<Dragonfly className="carrier absolute bottom-[87%] left-[24%] w-[60%] overflow-visible" />
 					</div>

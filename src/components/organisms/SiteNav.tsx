@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react'
 import { useDismiss } from '../../hooks/useDismiss'
 import { Hashtag } from '../atoms/Hashtag'
+import { Monogram } from '../atoms/Monogram'
 import { SectionLink } from '../atoms/SectionLink'
 import { MenuList } from '../molecules/MenuList'
 import { MenuToggle } from '../molecules/MenuToggle'
 
 type Props = {
-	/** Short mark shown at the left, such as "J & R". */
+	/** What the logo at the left says, read out by screen readers, such as "J & R". */
 	mark: string
 	/** Wedding hashtag, shown in the middle. Phones have no room for it; the invitation shows it there. */
 	hashtag: string
@@ -14,7 +15,7 @@ type Props = {
 }
 
 /**
- * The top bar: the couple's mark, their hashtag and a menu that drops down as a taped card.
+ * The top bar: the couple's logo, their hashtag and a menu that drops down as a taped card.
  */
 export function SiteNav({ mark, hashtag, items }: Props) {
 	const [open, setOpen] = useState(false)
@@ -22,8 +23,9 @@ export function SiteNav({ mark, hashtag, items }: Props) {
 	const ref = useDismiss<HTMLDivElement>(open, close)
 	return (
 		<nav aria-label="Sections" className="relative z-40 flex w-full max-w-[1120px] items-center justify-between gap-3">
-			<SectionLink target="top" className="reveal py-2.5 font-serif text-[22px] italic no-underline">
-				{mark}
+			<SectionLink target="top" className="reveal py-1 no-underline">
+				<Monogram className="block h-12 w-auto" />
+				<span className="sr-only">{mark}</span>
 			</SectionLink>
 			<p className="reveal absolute top-1/2 left-1/2 m-0 hidden -translate-1/2 sm:block">
 				<Hashtag tag={hashtag} className="text-[28px]" />

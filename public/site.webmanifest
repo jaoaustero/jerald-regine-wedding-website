@@ -1,0 +1,14 @@
+{
+	"name": "Jerald & Regine",
+	"short_name": "J&R",
+	"description": "The wedding of Jerald and Regine",
+	"start_url": "/",
+	"display": "browser",
+	"background_color": "#E9F0E6",
+	"theme_color": "#E9F0E6",
+	"icons": [
+		{ "src": "/logo/icon-192.png", "type": "image/png", "sizes": "192x192" },
+		{ "src": "/logo/icon-512.png", "type": "image/png", "sizes": "512x512" },
+		{ "src": "/logo/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+	]
+}

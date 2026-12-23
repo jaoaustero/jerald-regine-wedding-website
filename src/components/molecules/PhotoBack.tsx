@@ -3,7 +3,7 @@ import { WrittenNote } from '../atoms/WrittenNote'
 import { Postmark } from '../atoms/illustrations/Postmark'
 
 /** The words that are the same on the back of every photo. */
-export type BackText = { monogram: string; signoff: string }
+export type BackText = { signoff: string }
 
 type Props = {
 	noteId: string
@@ -24,7 +24,7 @@ export function PhotoBack({ noteId, place, when, note, text, showing }: Props) {
 	return (
 		<div aria-hidden={!showing} className="turning-back @container bg-[#FBF8F1] shadow-[0_30px_60px_-20px_rgba(47,58,51,.6)]">
 			<div className="absolute inset-[3.4%] border border-ink/30" />
-			<Postmark monogram={text.monogram} size="w-[32cqw]" />
+			<Postmark size="w-[32cqw]" />
 			<p className="absolute top-[7.5%] left-[8.6%] m-0 text-left text-[max(2.9cqw,9px)] leading-[1.9] font-medium tracking-[.16em] text-sage uppercase">
 				Photo {place}
 				<br />

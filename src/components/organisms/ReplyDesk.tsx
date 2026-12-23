@@ -1,4 +1,3 @@
-import { site } from '../../content'
 import { useGuestLookup } from '../../context/GuestLookup'
 import { useEvening } from '../../hooks/useEvening'
 import { useReplyFlight } from '../../hooks/useReplyFlight'
@@ -23,7 +22,7 @@ export function ReplyDesk() {
 		<>
 			{sky && <EveningSky sky={sky} />}
 			{stage !== 'gone' && (
-				<ReplyParcel flight={flight} monogram={site.couple.monogram}>
+				<ReplyParcel flight={flight}>
 					<RsvpCard>{guest ? <RsvpReply guest={guest} onSent={flight.launch} /> : <RsvpLookup />}</RsvpCard>
 				</ReplyParcel>
 			)}

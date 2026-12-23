@@ -11,7 +11,7 @@ import { StampCourier } from './StampCourier'
 const BUTTERFLY_AT = 55
 
 type Props = {
-	couple: { first: string; second: string; monogram: string }
+	couple: { first: string; second: string }
 	/** Handwritten line on the letter inside. */
 	note: string
 	/** Who the envelope is for, and what is happening to it. */
@@ -36,17 +36,16 @@ export function Envelope({ couple, note, address, text, pct, settled, letterRef,
 	const envRef = useSettle<HTMLDivElement>(settled)
 	const { step } = address
 	const turned = step === 'turned'
-	const monogram = couple.monogram.replace('&', ' & ')
 	return (
 		<div ref={envRef} className={`env relative aspect-[3/2] ${turned ? 'turned' : ''}`}>
 			<div className="tucked-in absolute inset-0">
 				<Bouquet pct={pct} />
 			</div>
 			<div className={`sides absolute inset-0 ${step === 'stamped' ? 'stamped' : ''}`}>
-				<AddressSide address={address} text={text} monogram={monogram} />
+				<AddressSide address={address} text={text} />
 				<SealSide couple={couple} note={note} up={turned} pct={pct} letterRef={letterRef} onOpen={onOpen} />
 			</div>
-			<StampCourier step={step} monogram={monogram} keep={text.keep} />
+			<StampCourier step={step} keep={text.keep} />
 			<Butterfly here={pct >= BUTTERFLY_AT} />
 		</div>
 	)

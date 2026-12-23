@@ -1,9 +1,12 @@
+import { Monogram } from './Monogram'
+
+/** Where the logo sits, in the middle of the ring. */
+const PLACE = { x: 23.8, y: 23.7, width: 45, height: 54.2 }
+
 /**
- * The wax of a seal, with letters pressed into it. It fills its parent.
- * @param monogram The letters.
- * @param pressed Whether the letters show yet.
+ * The wax of a seal, with the couple's logo pressed into it. It fills its parent.
  */
-export function Wax({ monogram, pressed = true }: { monogram: string; pressed?: boolean }) {
+export function Wax() {
 	return (
 		<>
 			<div
@@ -12,18 +15,8 @@ export function Wax({ monogram, pressed = true }: { monogram: string; pressed?: 
 			/>
 			<svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 size-full">
 				<circle cx="50" cy="50" r="36" fill="none" stroke="#8C354C" strokeWidth="1.5" opacity=".6" />
-				<text
-					className={`monogram ${pressed ? 'on' : ''}`}
-					x="50"
-					y="61"
-					textAnchor="middle"
-					fontFamily="'Playfair Display Variable', serif"
-					fontStyle="italic"
-					fontSize="31"
-					fill="#FCE6EA"
-				>
-					{monogram}
-				</text>
+				<Monogram {...PLACE} x={PLACE.x + 0.5} y={PLACE.y + 0.8} fill="#7A2A40" />
+				<Monogram {...PLACE} fill="#FCE6EA" />
 			</svg>
 		</>
 	)

@@ -17,8 +17,6 @@ export type AddressSideText = NameLineText & { from: string; postmark: string }
 type Props = {
 	address: Address
 	text: AddressSideText
-	/** The letters on the stamp. */
-	monogram: string
 }
 
 /**
@@ -26,7 +24,7 @@ type Props = {
  * which goes on and gets its postmark once the name is found on the guest list. It then counts down
  * to the moment it turns over.
  */
-export function AddressSide({ address, text, monogram }: Props) {
+export function AddressSide({ address, text }: Props) {
 	const { step, lookup } = address
 	const penReady = useFontReady(HAND)
 	const turned = step === 'turned'
@@ -43,7 +41,7 @@ export function AddressSide({ address, text, monogram }: Props) {
 				{text.from}
 			</p>
 			{stamped ? (
-				<PostageStamp monogram={monogram} className="stamp-place" />
+				<PostageStamp className="stamp-place" />
 			) : (
 				<div aria-hidden="true" className="stamp-place scale-94 rounded border-[1.5px] border-dashed border-sage/60" />
 			)}

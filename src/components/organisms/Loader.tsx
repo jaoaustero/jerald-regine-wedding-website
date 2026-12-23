@@ -31,7 +31,7 @@ type Props = {
 	stage: Stage
 	/** Loading progress from 0 to 100. */
 	pct: number
-	couple: { first: string; second: string; monogram: string }
+	couple: { first: string; second: string }
 	/** The letter's note, the lines under the envelope, the words for writing the name, and the hint about planting flowers. */
 	text: {
 		note: string

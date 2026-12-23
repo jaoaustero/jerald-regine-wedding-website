@@ -1,9 +1,10 @@
+import { Monogram } from '../Monogram'
+
 /**
- * A postmark: a ringed monogram with wavy cancellation lines.
- * @param monogram The letters inside the ring.
+ * A postmark: the couple's logo in a ring, with wavy cancellation lines.
  * @param size Width class.
  */
-export function Postmark({ monogram, size = 'w-[clamp(84px,24vw,132px)]' }: { monogram: string; size?: string }) {
+export function Postmark({ size = 'w-[clamp(84px,24vw,132px)]' }: { size?: string }) {
 	return (
 		<svg
 			aria-hidden="true"
@@ -16,18 +17,7 @@ export function Postmark({ monogram, size = 'w-[clamp(84px,24vw,132px)]' }: { mo
 		>
 			<circle cx="40" cy="40" r="32" />
 			<circle cx="40" cy="40" r="25" />
-			<text
-				x="40"
-				y="47"
-				textAnchor="middle"
-				fontFamily="'Playfair Display Variable', serif"
-				fontStyle="italic"
-				fontSize="19"
-				fill="#B4536B"
-				stroke="none"
-			>
-				{monogram}
-			</text>
+			<Monogram x="22" y="22" width="30.9" height="37.1" fill="#B4536B" stroke="none" />
 			<path d="M78 26 C 88 20, 98 32, 108 26 S 128 20, 144 26 M78 40 C 88 34, 98 46, 108 40 S 128 34, 144 40 M78 54 C 88 48, 98 60, 108 54 S 128 48, 144 54" />
 		</svg>
 	)

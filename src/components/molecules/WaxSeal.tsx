@@ -1,13 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { useFontReady } from '../../hooks/useFontReady'
 import { Wax } from '../atoms/Wax'
 
-/** The monogram's font; the letters stay out of the wax until it has loaded. */
-const MONOGRAM_FONT = 'italic 31px "Playfair Display Variable"'
-
 type Props = {
-	/** Letters pressed into the wax. */
-	monogram: string
 	/** Loading progress from 0 to 100; fills the ring around the seal. */
 	pct: number
 	/** What pressing the seal does, read out by screen readers. */
@@ -17,11 +11,10 @@ type Props = {
 }
 
 /**
- * A wax seal with a monogram and a ring that fills as the site loads. Once it has
+ * A wax seal with the logo and a ring that fills as the site loads. Once it has
  * loaded, the seal beckons and opens the envelope when pressed.
  */
-export function WaxSeal({ monogram, pct, label, onOpen }: Props) {
-	const pressed = useFontReady(MONOGRAM_FONT)
+export function WaxSeal({ pct, label, onOpen }: Props) {
 	const ready = !!onOpen
 	const ref = useRef<HTMLButtonElement>(null)
 
@@ -52,7 +45,7 @@ export function WaxSeal({ monogram, pct, label, onOpen }: Props) {
 					style={{ strokeDasharray: 289, strokeDashoffset: 289 * (1 - pct / 100), transition: 'stroke-dashoffset .2s linear' }}
 				/>
 			</svg>
-			<Wax monogram={monogram} pressed={pressed} />
+			<Wax />
 		</button>
 	)
 }

@@ -8,7 +8,7 @@ import { SealSparkles } from '../atoms/SealSparkles'
 import { WaxSeal } from './WaxSeal'
 
 type Props = {
-	couple: { first: string; second: string; monogram: string }
+	couple: { first: string; second: string }
 	/** Handwritten line on the letter inside. */
 	note: string
 	/** Whether this side is up. Until then nothing on it can be reached. */
@@ -54,7 +54,7 @@ export function SealSide({ couple, note, up, pct, letterRef, onOpen }: Props) {
 			<EnvelopeNote couple={couple} note={note} letterRef={letterRef} />
 			<EnvelopePocket />
 			<EnvelopeFlap />
-			<WaxSeal monogram={couple.monogram} pct={pct} label={`Open the invitation from ${couple.first} and ${couple.second}`} onOpen={onOpen} />
+			<WaxSeal pct={pct} label={`Open the invitation from ${couple.first} and ${couple.second}`} onOpen={onOpen} />
 			<SealSparkles />
 		</div>
 	)

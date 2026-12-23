@@ -40,6 +40,10 @@ The words for this are under `"loader"` in `site.json`, those about the name und
 
 The handwritten lines below the envelope are there too: the `"waiting"` lines take turns while the site loads, `"ready"` asks guests to press the seal once it has loaded (the envelope waits for that press), `"caption"` shows as the envelope opens, and `"nudge"` invites guests to plant flowers while they wait. Those flowers bloom again at the end of the page, under the words in `"garden"`, where `{count}` becomes how many there are.
 
+### Logo
+
+The pictures for browser tabs and for the home screens of phones are in `public/logo/`; `index.html` and `public/site.webmanifest` point to them. On the page itself, `src/components/atoms/Monogram.tsx` draws the logo.
+
 ### Date and time
 
 `"wedding"` in `site.json` says when the wedding starts and ends. The tear-off calendar counts down to it, and the ticket and "Add to my calendar" use it. The `+08:00` at the end of both is Manila's time zone; keep it.

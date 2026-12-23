@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { photos as content, site } from '../../content'
+import { photos as content } from '../../content'
 import { usePlaythings } from '../../context/Playthings'
 import { usePileDrag } from '../../hooks/usePileDrag'
 import { Button } from '../atoms/Button'
@@ -7,9 +7,6 @@ import { SectionHeading } from '../molecules/SectionHeading'
 import { Sheet } from '../molecules/Sheet'
 import { Lightbox } from './Lightbox'
 import { PhotoPile } from './PhotoPile'
-
-/** The words for the back of the photos. */
-const TURN_TEXT = { ...content.back, monogram: site.couple.monogram }
 
 /**
  * The prenup photos: drag them around, press one to see it large and turn it over.
@@ -37,7 +34,7 @@ export function Photos() {
 				</Button>
 			</SectionHeading>
 			<PhotoPile photos={photos} nudgeText={content.nudge} pile={pile} onOpen={setOpen} />
-			{open >= 0 && <Lightbox photos={photos} index={open} onClose={() => setOpen(-1)} onStep={step} turnText={TURN_TEXT} />}
+			{open >= 0 && <Lightbox photos={photos} index={open} onClose={() => setOpen(-1)} onStep={step} turnText={content.back} />}
 		</Sheet>
 	)
 }
