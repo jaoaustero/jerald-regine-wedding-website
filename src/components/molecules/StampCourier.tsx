@@ -18,7 +18,7 @@ export function StampCourier({ step, monogram, keep }: Props) {
 	if (step !== 'bring' && step !== 'stamped' && step !== 'lost') return null
 	return (
 		<div aria-hidden="true" data-flying className={`courier courier-${step} stamp-place pointer-events-none z-[6]`}>
-			<div className="courier-hover relative">
+			<div className="courier-hover relative aspect-[88/112]">
 				{step !== 'stamped' && <PostageStamp monogram={monogram} />}
 				<Dragonfly className="courier-art absolute bottom-[79%] left-[-42%] w-[136%] overflow-visible" />
 			</div>

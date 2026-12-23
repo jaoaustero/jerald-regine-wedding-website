@@ -45,7 +45,7 @@ export function AddressSide({ address, text, monogram }: Props) {
 			{stamped ? (
 				<PostageStamp monogram={monogram} className="stamp-place" />
 			) : (
-				<div aria-hidden="true" className="stamp-place rounded border-[1.5px] border-dashed border-sage/60" />
+				<div aria-hidden="true" className="stamp-place scale-94 rounded border-[1.5px] border-dashed border-sage/60" />
 			)}
 			{stamped && <DatedPostmark place={text.postmark} date={postmarkDate()} className="postmark absolute top-[11.5%] right-[14.2%] w-[37.7%]" />}
 			<NameLine address={address} text={text} />

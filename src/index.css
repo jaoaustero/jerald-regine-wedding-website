@@ -335,6 +335,12 @@ html:has(.s-unfold) {
 	width: 16.9%;
 	aspect-ratio: 88 / 112;
 }
+/* The countdown is redrawn all the time. Each has a layer of its own, so that the stamp is left alone
+   meanwhile: Chrome gets its thin lines wrong now and then, which made it flicker. */
+.side-address .stamp-place,
+.countdown {
+	will-change: transform;
+}
 /* The field is the line's full width, and at least as high as a fingertip. */
 .name-line input {
 	--high: calc(var(--env-w) * 0.112);
